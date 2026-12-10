@@ -1,28 +1,28 @@
-speakeasyVersion: 1.811.0
+speakeasyVersion: 1.814.2
 sources:
     latest:
-        sourceNamespace: api-dev
-        sourceRevisionDigest: sha256:1bae81bbf3ec3cb97ab5349188c7a135c2341442fb679ab7684b771d94c3f2ff
-        sourceBlobDigest: sha256:deaa1084fce7f033d25387384770af948b6a7dd47db1bfa8b460e07c76fe91cf
+        sourceNamespace: api-v2027.01.00
+        sourceRevisionDigest: sha256:e56bc0b569af0eb0329806d60cdf099bd44fbbb8fb0e568011f718a1aabf22b8
+        sourceBlobDigest: sha256:c5621cfb2fcb0402d01dd3a0e0be14b6bdb7cc185183c72d44abf86d99776b28
         tags:
             - latest
 targets:
     moov:
         source: latest
-        sourceNamespace: api-dev
-        sourceRevisionDigest: sha256:1bae81bbf3ec3cb97ab5349188c7a135c2341442fb679ab7684b771d94c3f2ff
-        sourceBlobDigest: sha256:deaa1084fce7f033d25387384770af948b6a7dd47db1bfa8b460e07c76fe91cf
-        codeSamplesNamespace: dev-ruby-code-samples
-        codeSamplesRevisionDigest: sha256:045110d0f5478f33d2b49b887aab299495db0f77e6b7c442f861260ad83a5a37
+        sourceNamespace: api-v2027.01.00
+        sourceRevisionDigest: sha256:e56bc0b569af0eb0329806d60cdf099bd44fbbb8fb0e568011f718a1aabf22b8
+        sourceBlobDigest: sha256:c5621cfb2fcb0402d01dd3a0e0be14b6bdb7cc185183c72d44abf86d99776b28
+        codeSamplesNamespace: v2027.01.00-ruby-code-samples
+        codeSamplesRevisionDigest: sha256:afd8b7d8711ab52f8e7ddaee990163430549f0c564e269d3d3b7cc511c64047a
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest
     sources:
         latest:
             inputs:
-                - location: registry.speakeasyapi.dev/moov/moov/api-dev
+                - location: registry.speakeasyapi.dev/moov/moov/api-v2027.01.00
             registry:
-                location: registry.speakeasyapi.dev/moov/moov/ruby-dev
+                location: registry.speakeasyapi.dev/moov/moov/ruby-v2027.01.00
     targets:
         moov:
             target: ruby
@@ -32,7 +32,7 @@ workflow:
                     token: $rubygems_auth_token
             codeSamples:
                 registry:
-                    location: registry.speakeasyapi.dev/moov/moov/dev-ruby-code-samples
+                    location: registry.speakeasyapi.dev/moov/moov/v2027.01.00-ruby-code-samples
                 labelOverride:
                     fixedValue: Ruby (SDK)
                 blocking: false

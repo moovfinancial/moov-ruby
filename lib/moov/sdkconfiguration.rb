@@ -87,10 +87,10 @@ module Moov
         @security_source = -> { security }
       end
       @language = 'ruby'
-      @openapi_doc_version = 'dev'
-      @sdk_version = '0.0.0-dev.34'
-      @gen_version = '2.968.1'
-      @user_agent = 'speakeasy-sdk/ruby 0.0.0-dev.34 2.968.1 dev moov_ruby'
+      @openapi_doc_version = 'v2027.01.00'
+      @sdk_version = '27.1.0-dev.0'
+      @gen_version = '2.970.2'
+      @user_agent = 'speakeasy-sdk/ruby 27.1.0-dev.0 2.970.2 v2027.01.00 moov_ruby'
     end
 
     sig { returns([::String, T::Hash[::Symbol, ::String]]) }

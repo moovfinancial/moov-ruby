@@ -7,8 +7,8 @@
 module Moov
   module Models
     module Components
-      # GooglePayResponseAuthMethod - The authentication method used for the Google Pay token.
-      class GooglePayResponseAuthMethod
+      # AuthMethod - The authentication method used for the Google Pay token.
+      class AuthMethod
         include ::Crystalline::Enum
         enums do
           PAN_ONLY = new('PAN_ONLY')
