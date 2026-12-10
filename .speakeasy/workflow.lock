@@ -1,4 +1,4 @@
-speakeasyVersion: 1.811.0
+speakeasyVersion: 1.814.2
 sources:
     latest:
         sourceNamespace: api-v2026.10.00
@@ -13,7 +13,7 @@ targets:
         sourceRevisionDigest: sha256:d9498c43c8824177eec5223d62ed1cd79793c6aec2ece62e633ec6213b9a3050
         sourceBlobDigest: sha256:1578bb02bd3436f78d521a0980d4fc3a7c4546b5ea16273cac08c7c95b7b292b
         codeSamplesNamespace: v2026.10.00-ruby-code-samples
-        codeSamplesRevisionDigest: sha256:84f5c99732e14f216ff78740fb03a0706b378534d6b785802322715e6ba49e97
+        codeSamplesRevisionDigest: sha256:50d464c8323a40aec95841ac7ab4548cc72818d6bbdc7e52217f3e7b8025a643
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest

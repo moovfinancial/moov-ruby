@@ -3,17 +3,17 @@ id: c765c40c-e809-4bd2-a2c4-fcc68594a88f
 management:
   docChecksum: a439d56b39e53c1537fb79b444457bac
   docVersion: v2026.10.00
-  speakeasyVersion: 1.811.0
-  generationVersion: 2.968.1
-  releaseVersion: 26.10.0-dev.11
-  configChecksum: 4496f5035a75eec6c2556d002fd1b4f8
+  speakeasyVersion: 1.814.2
+  generationVersion: 2.970.2
+  releaseVersion: 26.10.0
+  configChecksum: 884eae296eea7c6966ba2bb7c77950c7
   repoURL: https://github.com/moovfinancial/moov-ruby.git
   installationURL: https://github.com/moovfinancial/moov-ruby
   published: true
 persistentEdits:
-  generation_id: 4295bf15-f0dc-401e-b46e-da67d0fe70cf
-  pristine_commit_hash: f3c58d4e292e71a26cd883c287cad8db1b2b137b
-  pristine_tree_hash: 6ac3a04da352b014ffe516348c400b7a4730ff37
+  generation_id: 750300d2-fe56-4973-ba01-d28030f01111
+  pristine_commit_hash: a8129bd877babe73ddce3bdb33a16d10e850d4e6
+  pristine_tree_hash: 04929072db8b622d2b05834719d0b9d6ffa3d354
 features:
   ruby:
     constsAndDefaults: 0.1.4
@@ -49,8 +49,8 @@ trackedFiles:
     pristine_git_object: b0ea40558f3ca80dcf7d30b159d34a1e5ab33440
   Gemfile.lock:
     id: 21fb5836b499
-    last_write_checksum: sha1:cd6234b4f28d2d263d79373e6b6e3ebb93313ad2
-    pristine_git_object: ad94e8ef0f9d45e5a2f1b1cd0e52a7aeabc8debf
+    last_write_checksum: sha1:44f8bc997e9bc6adab3b29d2e88b96a4f336f7bc
+    pristine_git_object: 4f18e843caec9e64c203b61fdf28bf3615bf831e
   Rakefile:
     id: 44b7fa1ba503
     last_write_checksum: sha1:c572639efdae8c7b24141ee5c02d8f009e101ed8
@@ -15913,8 +15913,8 @@ trackedFiles:
     pristine_git_object: 34c0b38deb2a92357b3e318db0a50a2c4e84badc
   lib/moov/sdkconfiguration.rb:
     id: c6059f45ee20
-    last_write_checksum: sha1:e7386dcf8383e3da5758ebc6306d529336da50bd
-    pristine_git_object: 2f6a03266ca7f0dc5b9e899a8514308011a129ce
+    last_write_checksum: sha1:75f7db641837c2cb512137d54d399d3b1d71793f
+    pristine_git_object: 07814ac94f7418724b105fbe2e12c417030580c0
   lib/moov/sdkconfiguration.rbi:
     id: 3c3547d78eff
     last_write_checksum: sha1:6b0cc82af124307a7cea1fabbd72d7abde0081a8
@@ -15997,8 +15997,8 @@ trackedFiles:
     pristine_git_object: baba02e34dc7be67fa39fafbfcd08afcd0332d96
   moov_ruby.gemspec:
     id: 3f3a3625c41a
-    last_write_checksum: sha1:d4e809c2cdcc4010f0e0c8e19fe3754239939c53
-    pristine_git_object: a073ecbe7336b84f3172b9aedc38cd177c773b09
+    last_write_checksum: sha1:ffeff263cef6265355f77f3fd638c0027aa80404
+    pristine_git_object: 2f5db5d3e830fcef68dc2332c5a3aa7521bc5a10
   sorbet/config:
     id: 59392da43f94
     last_write_checksum: sha1:d02b32628dad70edc5929a9b9801d5e2dca15d40
@@ -18937,7 +18937,6 @@ examples:
         "200":
           application/json: [{"eventID": "ns2eh7abvvjv3llz7dwklgo7tu_xfevt", "eventType": "transfer", "amount": {"currency": "USD", "valueDecimal": "100.00"}, "details": {"transfer": {"status": "pending"}}, "occurredOn": "2026-08-25T14:00:00Z"}, {"eventID": "lgplcwrtejix5bfoxym5sbn4uy_xfevt", "eventType": "ach-debit", "amount": {"currency": "USD", "valueDecimal": "100.00"}, "details": {"achDebit": {"status": "initiated"}}, "occurredOn": "2026-08-25T14:00:01Z"}, {"eventID": "2eujpmsezbo2dfqsauwm6vsjqe_xfevt", "eventType": "ach-debit", "amount": {"currency": "USD", "valueDecimal": "100.00"}, "details": {"achDebit": {"status": "completed"}}, "occurredOn": "2026-08-25T14:00:02Z"}, {"eventID": "2bt3eg7khziuvkwvrpfgbr6bmm_xfevt", "eventType": "ach-credit", "amount": {"currency": "USD", "valueDecimal": "100.00"}, "details": {"achCredit": {"status": "initiated"}}, "occurredOn": "2026-08-25T14:00:03Z"}, {"eventID": "2cefzpmzqzp2blzqdpjbk2p3ou_xfevt", "eventType": "ach-credit", "amount": {"currency": "USD", "valueDecimal": "100.00"}, "details": {"achCredit": {"status": "completed"}}, "occurredOn": "2026-08-25T14:00:04Z"}, {"eventID": "uww2s3fd3vnvtcbd4wyh7vxpou_xfevt", "eventType": "transfer", "amount": {"currency": "USD", "valueDecimal": "100.00"}, "details": {"transfer": {"status": "completed"}}, "occurredOn": "2026-08-25T14:00:05Z"}, {"eventID": "2hlvny5xbvoddagp27onxermj4_xfevt", "eventType": "ach-debit", "amount": {"currency": "USD", "valueDecimal": "100.00"}, "details": {"achDebit": {"status": "returned"}}, "occurredOn": "2026-08-25T14:05:00Z"}, {"eventID": "rolfxjseibjolp5gqenmpx3a4a_xfevt", "eventType": "wallet-debit", "amount": {"currency": "USD", "valueDecimal": "100.00"}, "details": {"walletDebit": {"accountID": "7e4b26c2-b399-49ef-8390-50e1ea44d550", "walletID": "4a1e1e9b-e711-42cb-9558-dad3e40d9e3c", "transactionID": "fffee6fa-7359-4a96-9c95-f09df39f139d", "transactionType": "ach-reversal"}}, "occurredOn": "2026-08-25T14:05:01Z"}, {"eventID": "rkirb4ummrokbnhrknhh7srx6q_xfevt", "eventType": "transfer", "amount": {"currency": "USD", "valueDecimal": "100.00"}, "details": {"transfer": {"status": "reversed"}}, "occurredOn": "2026-08-25T14:05:02Z"}]
 examplesVersion: 1.0.2
-releaseNotes: "## Ruby SDK Changes:\n* `client.invoices.update_invoice()`: \n  *  `request.update_invoice.status` **Changed** (Breaking ⚠️)\n* `client.transfers.list_transfer_events()`: **Added**\n* `client.invoices.get_invoice()`:  `response.status[200].content[application/pdf` **Added**\n* `client.statements.list()`:  `response.[].ach_fees.bank_account_risk_verification` **Added**\n* `client.statements.get()`:  `response.ach_fees.bank_account_risk_verification` **Added**\n* `client.transfers.create()`: \n  *  `request.create_transfer.options.card_payment` **Changed**\n  *  `response` **Changed**\n  *  `error` **Changed**\n* `client.transfers.list()`:  `response.[]` **Changed**\n* `client.transfers.batch_get_transfers()`:  `response.Map<Transfer>` **Changed**\n* `client.transfers.get()`:  `response` **Changed**\n* `client.transfers.update()`:  `response` **Changed**\n* `client.transfers.create_reversal()`: \n  *  `request.create_reversal.amount` **Changed**\n"
 generatedFiles:
   - .gitattributes
   - .rubocop.yml
