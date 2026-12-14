@@ -12,7 +12,7 @@ module Moov
         extend T::Sig
         include Crystalline::MetadataFields
 
-        # Where funds for a transfer originate. For the source, you must include exactly one of `paymentMethodID`, `paymentToken`, or `transferID`.
+        # Where funds for a transfer originate. For the source, you must include exactly one of `paymentMethodID`, `paymentToken`, `transferID`, or `captureID` (v2026.10 and later).
         field :source, Models::Components::CreateTransferSource, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('source'), required: true } }
         # The final stage of a transfer and the ultimate recipient of the funds.
         field :destination, Models::Components::CreateTransferDestination, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('destination'), required: true } }

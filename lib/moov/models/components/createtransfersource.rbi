@@ -10,6 +10,8 @@ end
 class Moov::Models::Components::CreateTransferSource
   def transfer_id(); end
   def transfer_id=(str_); end
+  def capture_id(); end
+  def capture_id=(str_); end
   def payment_method_id(); end
   def payment_method_id=(str_); end
   def payment_token(); end
