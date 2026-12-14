@@ -7,7 +7,7 @@
 module Moov
   module Models
     module Components
-      # Where funds for a transfer originate. For the source, you must include exactly one of `paymentMethodID`, `paymentToken`, or `transferID`.
+      # Where funds for a transfer originate. For the source, you must include exactly one of `paymentMethodID`, `paymentToken`, `transferID`, or `captureID` (v2026.10 and later).
       class CreateTransferSource
         extend T::Sig
         include Crystalline::MetadataFields
@@ -17,7 +17,7 @@ module Moov
         field :transfer_id, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('transferID') } }
 
         field :payment_method_id, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('paymentMethodID') } }
-
+        # A single-use token that can be used to fund a transfer instead of a saved payment method.
         field :payment_token, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('paymentToken') } }
 
         field :card_details, Crystalline::Nilable.new(Models::Components::CreateTransferSourceCard), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('cardDetails') } }

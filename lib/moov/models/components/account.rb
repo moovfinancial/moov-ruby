@@ -24,9 +24,9 @@ module Moov
         field :profile, Models::Components::Profile, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('profile'), required: true } }
         # Describes identity verification status and relevant identity verification documents.
         field :verification, Models::Components::Verification, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('verification'), required: true } }
-
+        # The date and time the account was created.
         field :created_on, ::DateTime, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('createdOn'), required: true, 'decoder': ::Moov::Utils.datetime_from_iso_format(false) } }
-
+        # The date and time the account was updated.
         field :updated_on, ::DateTime, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('updatedOn'), required: true, 'decoder': ::Moov::Utils.datetime_from_iso_format(false) } }
         # Free-form key-value pair list. Useful for storing information that is not captured elsewhere.
         field :metadata, Crystalline::Nilable.new(Crystalline::Hash.new(::Symbol, ::String)), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('metadata') } }
@@ -41,7 +41,7 @@ module Moov
         field :customer_support, Crystalline::Nilable.new(Models::Components::CustomerSupport), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('customerSupport') } }
         # User provided settings to manage an account.
         field :settings, Crystalline::Nilable.new(Models::Components::Settings), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('settings') } }
-
+        # The date and time the account was disconnected.
         field :disconnected_on, Crystalline::Nilable.new(::DateTime), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('disconnectedOn'), 'decoder': ::Moov::Utils.datetime_from_iso_format(true) } }
 
         sig { params(account_id: ::String, mode: Models::Components::Mode, account_type: Models::Components::AccountType, display_name: ::String, profile: Models::Components::Profile, verification: Models::Components::Verification, created_on: ::DateTime, updated_on: ::DateTime, metadata: T.nilable(T::Hash[::Symbol, ::String]), terms_of_service: T.nilable(Models::Components::TermsOfService), capabilities: T.nilable(T::Array[Models::Components::AccountCapability]), foreign_id: T.nilable(::String), customer_support: T.nilable(Models::Components::CustomerSupport), settings: T.nilable(Models::Components::Settings), disconnected_on: T.nilable(::DateTime)).void }

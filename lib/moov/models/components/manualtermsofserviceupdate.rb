@@ -18,7 +18,7 @@ module Moov
         field :accepted_ip, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('acceptedIP') } }
         # The user-agent of the user making the request.
         field :accepted_user_agent, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('acceptedUserAgent') } }
-
+        # The URL of the website or app where the terms of service were accepted.
         field :accepted_domain, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('acceptedDomain') } }
 
         sig { params(accepted_date: T.nilable(::DateTime), accepted_ip: T.nilable(::String), accepted_user_agent: T.nilable(::String), accepted_domain: T.nilable(::String)).void }
