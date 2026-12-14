@@ -12,9 +12,9 @@ module Moov
         extend T::Sig
         include Crystalline::MetadataFields
 
-
+        # Social security number.
         field :ssn, Crystalline::Nilable.new(Models::Components::GovernmentIDSsn), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('ssn') } }
-
+        # Individual taxpayer identification number.
         field :itin, Crystalline::Nilable.new(Models::Components::GovernmentIDItin), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('itin') } }
 
         sig { params(ssn: T.nilable(Models::Components::GovernmentIDSsn), itin: T.nilable(Models::Components::GovernmentIDItin)).void }

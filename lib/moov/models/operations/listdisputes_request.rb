@@ -22,9 +22,9 @@ module Moov
         field :start_date_time, Crystalline::Nilable.new(::DateTime), { 'query_param': { 'field_name': 'startDateTime', 'style': 'form', 'explode': false } }
         # Optional date-time parameter to filter all disputes created on and before the provided date and time.
         field :end_date_time, Crystalline::Nilable.new(::DateTime), { 'query_param': { 'field_name': 'endDateTime', 'style': 'form', 'explode': false } }
-        # Optional date-time which exclusively filters all disputes with respond by before this date-time.
+        # Optional date-time which filters all disputes with respond by at or after this date-time.
         field :respond_start_date_time, Crystalline::Nilable.new(::DateTime), { 'query_param': { 'field_name': 'respondStartDateTime', 'style': 'form', 'explode': false } }
-        # Optional date-time which exclusively filters all disputes with respond by before this date-time.
+        # Optional date-time which filters all disputes with respond by before this date-time.
         field :respond_end_date_time, Crystalline::Nilable.new(::DateTime), { 'query_param': { 'field_name': 'respondEndDateTime', 'style': 'form', 'explode': false } }
         # Optional dispute status by which to filter the disputes.
         field :status, Crystalline::Nilable.new(Models::Components::DisputeStatus), { 'query_param': { 'field_name': 'status', 'style': 'form', 'explode': false } }
