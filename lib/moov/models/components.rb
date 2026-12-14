@@ -20,6 +20,7 @@ module Moov
       autoload :AccountCountries, 'moov/models/components/accountcountries.rb'
       autoload :AccountFees, 'moov/models/components/accountfees.rb'
       autoload :AccountNameVerification, 'moov/models/components/accountnameverification.rb'
+      autoload :AccountNetworkIDs, 'moov/models/components/accountnetworkids.rb'
       autoload :AccountTerminalApplication, 'moov/models/components/accountterminalapplication.rb'
       autoload :AccountType, 'moov/models/components/accounttype.rb'
       autoload :AccountVerificationStatus, 'moov/models/components/accountverificationstatus.rb'

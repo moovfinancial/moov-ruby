@@ -18,7 +18,7 @@ module Moov
         field :accepted_ip, ::String, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('acceptedIP'), required: true } }
         # The user-agent of the user making the request.
         field :accepted_user_agent, ::String, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('acceptedUserAgent'), required: true } }
-
+        # The URL of the website or app where the terms of service were accepted.
         field :accepted_domain, ::String, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('acceptedDomain'), required: true } }
 
         sig { params(accepted_date: ::DateTime, accepted_ip: ::String, accepted_user_agent: ::String, accepted_domain: ::String).void }
