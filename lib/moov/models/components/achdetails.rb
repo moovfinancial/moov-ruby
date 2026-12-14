@@ -7,7 +7,7 @@
 module Moov
   module Models
     module Components
-
+      # ACH-specific options to apply to scheduled transfers.
       class AchDetails
         extend T::Sig
         include Crystalline::MetadataFields
