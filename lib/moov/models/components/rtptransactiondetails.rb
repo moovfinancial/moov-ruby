@@ -7,7 +7,9 @@
 module Moov
   module Models
     module Components
-      # DEPRECATED: use `InstantBankTransactionDetails` instead (v2026.04.00 or later). RTP specific details about the transaction.
+      #   DEPRECATED: Update to API `v2026.10.00` and use `processingDetails.instantBankCredit` instead. 
+      #
+      #   RTP specific details about the transaction.
       #
       # @deprecated class: This will be removed in a future release, please migrate away from it as soon as possible.
       class RTPTransactionDetails

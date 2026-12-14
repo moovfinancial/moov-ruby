@@ -1009,3 +1009,13 @@ Based on:
 - [ruby v24.2.22] .
 ### Releases
 - [Ruby Gems v24.2.22] https://rubygems.org/gems/moov_ruby/versions/24.2.22 - .
+
+## 2026-12-14 16:50:11
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.814.4 (2.973.3) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [ruby v24.2.23] .
+### Releases
+- [Ruby Gems v24.2.23] https://rubygems.org/gems/moov_ruby/versions/24.2.23 - .
