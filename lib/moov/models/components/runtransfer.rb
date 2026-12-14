@@ -7,7 +7,7 @@
 module Moov
   module Models
     module Components
-
+      # Details of the transfer to create when the occurrence runs.
       class RunTransfer
         extend T::Sig
         include Crystalline::MetadataFields

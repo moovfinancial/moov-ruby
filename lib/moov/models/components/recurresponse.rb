@@ -15,7 +15,7 @@ module Moov
         #   RRule as defined by RFC 5545 (https://www.rfc-editor.org/rfc/rfc5545#section-3.3.10).
         #   Generators available online at the following sites - https://freetools.textmagic.com/rrule-generator, https://jkbrzt.github.io/rrule/
         field :recurrence_rule, ::String, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('recurrenceRule'), required: true } }
-
+        # Details of the transfer to create when the occurrence runs.
         field :run_transfer, Models::Components::RunTransfer, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('runTransfer'), required: true } }
         # True if the RRule set runs indefinitely.
         field :indefinite, Crystalline::Nilable.new(Crystalline::Boolean.new), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('indefinite') } }

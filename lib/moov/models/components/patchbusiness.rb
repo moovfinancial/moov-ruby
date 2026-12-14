@@ -30,7 +30,7 @@ module Moov
         field :description, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('description') } }
         # An EIN (employer identification number) for the business. For sole proprietors, an SSN can be used as the EIN.
         field :tax_id, Crystalline::Nilable.new(Models::Components::TaxIDUpdate), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('taxID') } }
-
+        # Whether individuals who own 25% or more of the business have been identified within representatives.
         field :owners_provided, Crystalline::Nilable.new(Crystalline::Boolean.new), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('ownersProvided') } }
 
         field :industry_codes, Crystalline::Nilable.new(Models::Components::IndustryCodes), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('industryCodes') } }
