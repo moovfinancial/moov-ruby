@@ -88,9 +88,9 @@ module Moov
       end
       @language = 'ruby'
       @openapi_doc_version = 'v2027.01.00'
-      @sdk_version = '27.1.0-dev.0'
-      @gen_version = '2.970.2'
-      @user_agent = 'speakeasy-sdk/ruby 27.1.0-dev.0 2.970.2 v2027.01.00 moov_ruby'
+      @sdk_version = '27.1.0-dev.1'
+      @gen_version = '2.973.3'
+      @user_agent = 'speakeasy-sdk/ruby 27.1.0-dev.1 2.973.3 v2027.01.00 moov_ruby'
     end
 
     sig { returns([::String, T::Hash[::Symbol, ::String]]) }

@@ -51,9 +51,9 @@ module Moov
         field :moov_fees, Crystalline::Nilable.new(Crystalline::Array.new(Models::Components::MoovFee)), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('moovFees') } }
 
         field :group_id, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('groupID') } }
-
+        # Total amount of refunds initiated against the transfer.
         field :refunded_amount, Crystalline::Nilable.new(Models::Components::AmountDecimal), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('refundedAmount') } }
-
+        # Total amount of disputes initiated against the transfer.
         field :disputed_amount, Crystalline::Nilable.new(Models::Components::AmountDecimal), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('disputedAmount') } }
         # ID of the sweep that created this transfer.
         field :sweep_id, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('sweepID') } }
@@ -73,8 +73,7 @@ module Moov
         # The tip, tax, and surcharge portion of the transfer amount.
         # For an auth-capture `card-payment` transfer, this is the aggregate of all captures' `amountDetails`.
         field :amount_details, Crystalline::Nilable.new(Models::Components::TransferAmountDetails), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('amountDetails') } }
-        # Authorization amounts.
-        # This field is present only for an auth-capture `card-payment` transfer.
+        # Authorization amounts. Only present for auth-capture `card-payment` transfers.
         field :authorization, Crystalline::Nilable.new(Models::Components::TransferAuthorization), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('authorization') } }
         # Raw HTTP response; suitable for custom response parsing
         field :raw_response, Crystalline::Nilable.new(::Faraday::Response), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('-') } }

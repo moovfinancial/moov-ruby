@@ -12,7 +12,9 @@ module Moov
         extend T::Sig
         include Crystalline::MetadataFields
 
-
+        # An opaque configuration value for the Moov Terminal SDK. Pass it to the SDK unmodified.
+        #
+        # The value is sensitive and time-limited. Fetch it when needed rather than caching or logging it.
         field :configuration, ::String, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('configuration'), required: true } }
 
         sig { params(configuration: ::String).void }

@@ -110,6 +110,8 @@ module Moov
       autoload :GenerateEndToEndKeyResponse, 'moov/models/operations/generateendtoendkey_response.rb'
       autoload :GetAccountCountriesRequest, 'moov/models/operations/getaccountcountries_request.rb'
       autoload :GetAccountCountriesResponse, 'moov/models/operations/getaccountcountries_response.rb'
+      autoload :GetAccountNetworkIDsRequest, 'moov/models/operations/getaccountnetworkids_request.rb'
+      autoload :GetAccountNetworkIDsResponse, 'moov/models/operations/getaccountnetworkids_response.rb'
       autoload :GetAccountTerminalApplicationRequest, 'moov/models/operations/getaccountterminalapplication_request.rb'
       autoload :GetAccountTerminalApplicationResponse, 'moov/models/operations/getaccountterminalapplication_response.rb'
       autoload :GetAccountRequest, 'moov/models/operations/getaccount_request.rb'

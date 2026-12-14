@@ -18,7 +18,9 @@ module Moov
         #
         # In USD this is cents, for example, $12.04 is 1204 and $0.99 is 99.
         field :value, ::Integer, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('value'), required: true } }
-
+        # A decimal-formatted numerical string that represents up to 9 decimal place precision. 
+        #
+        # For example, $12.987654321 is '12.987654321'.
         field :value_decimal, ::String, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('valueDecimal'), required: true } }
 
         sig { params(currency: ::String, value: ::Integer, value_decimal: ::String).void }

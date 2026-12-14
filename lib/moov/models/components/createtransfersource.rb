@@ -7,7 +7,7 @@
 module Moov
   module Models
     module Components
-      # Where funds for a transfer originate. For the source, you must include exactly one of `paymentMethodID`, `paymentToken`, or `transferID`.
+      # Where funds for a transfer originate. For the source, you must include exactly one of `paymentMethodID`, `paymentToken`, `transferID`, or `captureID` (v2026.10 and later).
       class CreateTransferSource
         extend T::Sig
         include Crystalline::MetadataFields
@@ -15,14 +15,19 @@ module Moov
         # A `transferID` is used to create a [transfer group](https://docs.moov.io/guides/money-movement/transfer-groups/),
         # associating the new transfer with a parent transfer.
         field :transfer_id, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('transferID') } }
+        # A `captureID` is used to create a transfer group, associating the new transfer with a capture.
+        # As with `transferID`, the new transfer executes when the capture completes and is canceled if the capture fails.
+        # Requires a capture from a manual-capture card authorization (for example, a `card-payment` transfer with `captureMethod: manual`); attempting to chain off a capture from an automatic-capture transfer with `captureID` returns a `422`.
+        field :capture_id, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('captureID') } }
 
         field :payment_method_id, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('paymentMethodID') } }
-
+        # A single-use token that can be used to fund a transfer instead of a saved payment method.
         field :payment_token, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('paymentToken') } }
 
-        sig { params(transfer_id: T.nilable(::String), payment_method_id: T.nilable(::String), payment_token: T.nilable(::String)).void }
-        def initialize(transfer_id: nil, payment_method_id: nil, payment_token: nil)
+        sig { params(transfer_id: T.nilable(::String), capture_id: T.nilable(::String), payment_method_id: T.nilable(::String), payment_token: T.nilable(::String)).void }
+        def initialize(transfer_id: nil, capture_id: nil, payment_method_id: nil, payment_token: nil)
           @transfer_id = transfer_id
+          @capture_id = capture_id
           @payment_method_id = payment_method_id
           @payment_token = payment_token
         end
@@ -31,6 +36,7 @@ module Moov
         def ==(other)
           return false unless other.is_a? self.class
           return false unless @transfer_id == other.transfer_id
+          return false unless @capture_id == other.capture_id
           return false unless @payment_method_id == other.payment_method_id
           return false unless @payment_token == other.payment_token
           true

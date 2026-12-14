@@ -14,7 +14,9 @@ module Moov
 
         # The legal name under which the entity is registered.
         field :legal_business_name, ::String, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('legalBusinessName'), required: true } }
-
+        #   Whether individuals who own 25% or more of the business have been identified within representatives.
+        #
+        #   Once all representatives have been added, update `profile.business.ownersProvided` with the [update an account endpoint](https://docs.moov.io/api/moov-accounts/accounts/patch/).
         field :owners_provided, Crystalline::Boolean.new, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('ownersProvided'), required: true } }
         # A registered trade name under which the business operates, if different from its legal name.
         field :doing_business_as, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('doingBusinessAs') } }
@@ -32,7 +34,7 @@ module Moov
         field :description, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('description') } }
         # Indicates whether a tax ID has been provided for this business.
         field :tax_id_provided, Crystalline::Nilable.new(Crystalline::Boolean.new), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('taxIDProvided') } }
-
+        # Add representatives with the [add a representative endpoint](https://docs.moov.io/api/moov-accounts/representatives/create/).
         field :representatives, Crystalline::Nilable.new(Crystalline::Array.new(Models::Components::Representative)), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('representatives') } }
 
         field :industry_codes, Crystalline::Nilable.new(Models::Components::IndustryCodes), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('industryCodes') } }

@@ -30,4 +30,6 @@ class Moov::Models::Components::IssuedCardActivity
   def cleared_amount=(str_); end
   def decline_reason(); end
   def decline_reason=(str_); end
+  def avs_result(); end
+  def avs_result=(str_); end
 end

@@ -40,9 +40,11 @@ module Moov
         # The reason an authorization or authorization event was declined. Only present if the
         # authorization or event has been declined.
         field :decline_reason, Crystalline::Nilable.new(Models::Components::IssuingDeclineReason), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('declineReason'), 'decoder': ::Moov::Utils.open_enum_from_string(Models::Components::IssuingDeclineReason, true) } }
+        # The result of Moov's address verification (AVS) check.
+        field :avs_result, Crystalline::Nilable.new(Models::Components::IssuingAVSResult), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('avsResult'), 'decoder': ::Moov::Utils.open_enum_from_string(Models::Components::IssuingAVSResult, true) } }
 
-        sig { params(status: Models::Components::IssuingAuthorizationStatus, issued_card_id: ::String, created_on: ::DateTime, merchant_data: Models::Components::IssuingMerchantData, authorization_id: T.nilable(::String), card_transaction_id: T.nilable(::String), last_four_card_number: T.nilable(::String), authorized_user_account_id: T.nilable(::String), authorized_amount: T.nilable(::String), cleared_amount: T.nilable(::String), decline_reason: T.nilable(Models::Components::IssuingDeclineReason)).void }
-        def initialize(status:, issued_card_id:, created_on:, merchant_data:, authorization_id: nil, card_transaction_id: nil, last_four_card_number: nil, authorized_user_account_id: nil, authorized_amount: nil, cleared_amount: nil, decline_reason: nil)
+        sig { params(status: Models::Components::IssuingAuthorizationStatus, issued_card_id: ::String, created_on: ::DateTime, merchant_data: Models::Components::IssuingMerchantData, authorization_id: T.nilable(::String), card_transaction_id: T.nilable(::String), last_four_card_number: T.nilable(::String), authorized_user_account_id: T.nilable(::String), authorized_amount: T.nilable(::String), cleared_amount: T.nilable(::String), decline_reason: T.nilable(Models::Components::IssuingDeclineReason), avs_result: T.nilable(Models::Components::IssuingAVSResult)).void }
+        def initialize(status:, issued_card_id:, created_on:, merchant_data:, authorization_id: nil, card_transaction_id: nil, last_four_card_number: nil, authorized_user_account_id: nil, authorized_amount: nil, cleared_amount: nil, decline_reason: nil, avs_result: nil)
           @status = status
           @issued_card_id = issued_card_id
           @created_on = created_on
@@ -54,6 +56,7 @@ module Moov
           @authorized_amount = authorized_amount
           @cleared_amount = cleared_amount
           @decline_reason = decline_reason
+          @avs_result = avs_result
         end
 
         sig { params(other: T.untyped).returns(T::Boolean) }
@@ -70,6 +73,7 @@ module Moov
           return false unless @authorized_amount == other.authorized_amount
           return false unless @cleared_amount == other.cleared_amount
           return false unless @decline_reason == other.decline_reason
+          return false unless @avs_result == other.avs_result
           true
         end
       end

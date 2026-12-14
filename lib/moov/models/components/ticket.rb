@@ -32,9 +32,11 @@ module Moov
         field :closed_on, Crystalline::Nilable.new(::DateTime), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('closedOn'), 'decoder': ::Moov::Utils.datetime_from_iso_format(true) } }
 
         field :foreign_id, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('foreignID') } }
+        # The reported payment and reason, present only on tickets created from a payment report.
+        field :payment_report, Crystalline::Nilable.new(Models::Components::TicketPaymentReport), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('paymentReport') } }
 
-        sig { params(ticket_id: ::String, number: ::Integer, title: ::String, contact: Models::Components::TicketContact, status: Models::Components::TicketStatus, created_on: ::DateTime, updated_on: ::DateTime, latest_message_on: T.nilable(::DateTime), closed_on: T.nilable(::DateTime), foreign_id: T.nilable(::String)).void }
-        def initialize(ticket_id:, number:, title:, contact:, status:, created_on:, updated_on:, latest_message_on: nil, closed_on: nil, foreign_id: nil)
+        sig { params(ticket_id: ::String, number: ::Integer, title: ::String, contact: Models::Components::TicketContact, status: Models::Components::TicketStatus, created_on: ::DateTime, updated_on: ::DateTime, latest_message_on: T.nilable(::DateTime), closed_on: T.nilable(::DateTime), foreign_id: T.nilable(::String), payment_report: T.nilable(Models::Components::TicketPaymentReport)).void }
+        def initialize(ticket_id:, number:, title:, contact:, status:, created_on:, updated_on:, latest_message_on: nil, closed_on: nil, foreign_id: nil, payment_report: nil)
           @ticket_id = ticket_id
           @number = number
           @title = title
@@ -45,6 +47,7 @@ module Moov
           @latest_message_on = latest_message_on
           @closed_on = closed_on
           @foreign_id = foreign_id
+          @payment_report = payment_report
         end
 
         sig { params(other: T.untyped).returns(T::Boolean) }
@@ -60,6 +63,7 @@ module Moov
           return false unless @latest_message_on == other.latest_message_on
           return false unless @closed_on == other.closed_on
           return false unless @foreign_id == other.foreign_id
+          return false unless @payment_report == other.payment_report
           true
         end
       end
