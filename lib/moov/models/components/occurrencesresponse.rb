@@ -12,9 +12,9 @@ module Moov
         extend T::Sig
         include Crystalline::MetadataFields
 
-
+        # Timestamp the occurrence is scheduled to run its transfer after.
         field :run_on, ::DateTime, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('runOn'), required: true, 'decoder': ::Moov::Utils.datetime_from_iso_format(false) } }
-
+        # Details of the transfer to create when the occurrence runs.
         field :run_transfer, Models::Components::RunTransfer, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('runTransfer'), required: true } }
 
         field :schedule_id, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('scheduleID') } }
@@ -28,7 +28,7 @@ module Moov
         field :indefinite, Crystalline::Nilable.new(Crystalline::Boolean.new), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('indefinite') } }
 
         field :canceled_on, Crystalline::Nilable.new(::DateTime), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('canceledOn'), 'decoder': ::Moov::Utils.datetime_from_iso_format(true) } }
-
+        # Timestamp when the occurrence ran. Present only after the occurrence has run.
         field :ran_on, Crystalline::Nilable.new(::DateTime), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('ranOn'), 'decoder': ::Moov::Utils.datetime_from_iso_format(true) } }
 
         field :ran_transfer_id, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('ranTransferID') } }

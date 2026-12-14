@@ -19,7 +19,7 @@ module Moov
         field :occurrence_id, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('occurrenceID') } }
         # Timestamp to run the transfer after. Value must be into the future.
         field :run_on, Crystalline::Nilable.new(::DateTime), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('runOn'), 'decoder': ::Moov::Utils.datetime_from_iso_format(true) } }
-        # Defines the attributes of a transfer.
+        # Details of the transfer to create when the occurrence runs.
         field :run_transfer, Crystalline::Nilable.new(Models::Components::CreateRunTransfer), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('runTransfer') } }
 
         sig { params(canceled: T.nilable(T::Boolean), occurrence_id: T.nilable(::String), run_on: T.nilable(::DateTime), run_transfer: T.nilable(Models::Components::CreateRunTransfer)).void }

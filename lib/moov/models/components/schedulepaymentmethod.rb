@@ -14,9 +14,9 @@ module Moov
 
 
         field :payment_method_id, ::String, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('paymentMethodID'), required: true } }
-
+        # ACH-specific options to apply to scheduled transfers.
         field :ach_details, Crystalline::Nilable.new(Models::Components::AchDetails), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('achDetails') } }
-
+        # Card-specific options to apply to scheduled transfers.
         field :card_details, Crystalline::Nilable.new(Models::Components::CardDetails), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('cardDetails') } }
 
         sig { params(payment_method_id: ::String, ach_details: T.nilable(Models::Components::AchDetails), card_details: T.nilable(Models::Components::CardDetails)).void }
