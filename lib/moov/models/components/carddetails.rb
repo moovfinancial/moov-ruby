@@ -7,7 +7,7 @@
 module Moov
   module Models
     module Components
-
+      # Card-specific options to apply to scheduled transfers.
       class CardDetails
         extend T::Sig
         include Crystalline::MetadataFields
