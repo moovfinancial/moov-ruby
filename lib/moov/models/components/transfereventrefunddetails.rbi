@@ -16,4 +16,6 @@ class Moov::Models::Components::TransferEventRefundDetails
   def capture_id=(str_); end
   def failure_code(); end
   def failure_code=(str_); end
+  def failure_description(); end
+  def failure_description=(str_); end
 end
