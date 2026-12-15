@@ -28,4 +28,6 @@ class Moov::Models::Components::Ticket
   def closed_on=(str_); end
   def foreign_id(); end
   def foreign_id=(str_); end
+  def payment_report(); end
+  def payment_report=(str_); end
 end

@@ -22,7 +22,9 @@ module Moov
         field :pull_payment_method_id, ::String, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('pullPaymentMethodID'), required: true } }
         # The text that appears on the banking statement. The default descriptor is a 10 character ID if an override is not set in the sweep configs statementDescriptor.
         field :statement_descriptor, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('statementDescriptor') } }
-
+        #   A minimum target balance for the sweep wallet. If the balance falls below the minimumBalance, money is pulled in.
+        #   
+        #   If there is excess money above the minimumBalance, the amount is pushed out.
         field :minimum_balance, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('minimumBalance') } }
         # Overrides the time of day this wallet's sweep runs. Sweeps only run on US banking days.
         field :schedule, Crystalline::Nilable.new(Models::Components::SweepConfigSchedule), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('schedule') } }

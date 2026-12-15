@@ -4,6 +4,37 @@
 
 ### Available Operations
 
+* [create_rta_config](#create_rta_config) - Create the account's real-time authorization (RTA) configuration.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/)
+you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
+* [get_rta_config](#get_rta_config) - Retrieve the account's real-time authorization configuration, including Moov's defaults where applicable for unset values.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/)
+you'll need to specify the `/accounts/{accountID}/issued-cards.read` scope.
+* [update_rta_config](#update_rta_config) - Update the account's real-time authorization configuration.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/)
+you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
+* [create_rta_signing_secret](#create_rta_signing_secret) - Generate a new primary signing secret. The previous primary secret becomes the secondary secret, and any
+earlier secondary secret is retired. The response is the only time Moov returns the secret value.
+
+Requires an existing configuration.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/)
+you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
+* [list_rta_signing_secrets](#list_rta_signing_secrets) - List the account's signing secrets. Secret values are not returned.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/)
+you'll need to specify the `/accounts/{accountID}/issued-cards.read` scope.
+* [retire_rta_signing_secret](#retire_rta_signing_secret) - Retire a secondary signing secret after you stop using it to verify messages, so Moov stops signing with it.
+
+If you do not retire it, Moov retires it when you generate the next secret.
+
+You cannot retire the primary secret. Generate a new one instead.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/)
+you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
 * [list_activity](#list_activity) - List issued card activity associated with a Moov account.
 
 Activity includes authorizations and settlements in a single list.
@@ -34,6 +65,288 @@ you'll need to specify the `/accounts/{accountID}/issued-cards.read` scope.
 
 To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/) 
 you'll need to specify the `/accounts/{accountID}/issued-cards.read` scope.
+
+## create_rta_config
+
+Create the account's real-time authorization (RTA) configuration.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/)
+you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
+
+### Example Usage
+
+<!-- UsageSnippet language="ruby" operationID="createRTAConfig" method="post" path="/issuing/real-time-authorization/{accountID}/config" -->
+```ruby
+require 'moov_ruby'
+
+Models = ::Moov::Models
+s = ::Moov::Client.new(
+  security: Models::Components::Security.new(
+    username: '',
+    password: ''
+  )
+)
+res = s.issuing_transactions.create_rta_config(account_id: '<id>', create_rta_config: Models::Components::CreateRTAConfig.new(
+  notification_url: 'https://royal-precedent.info'
+))
+
+unless res.rta_config.nil?
+  # handle response
+end
+
+```
+
+### Parameters
+
+| Parameter                                                                     | Type                                                                          | Required                                                                      | Description                                                                   |
+| ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `account_id`                                                                  | *::String*                                                                    | :heavy_check_mark:                                                            | The Moov account that receives real-time authorization (RTA) messages.        |
+| `create_rta_config`                                                           | [Models::Components::CreateRTAConfig](../../models/shared/creatertaconfig.md) | :heavy_check_mark:                                                            | N/A                                                                           |
+
+### Response
+
+**[T.nilable(Models::Operations::CreateRTAConfigResponse)](../../models/operations/creatertaconfigresponse.md)**
+
+### Errors
+
+| Error Type                     | Status Code                    | Content Type                   |
+| ------------------------------ | ------------------------------ | ------------------------------ |
+| Models::Errors::GenericError   | 400, 409                       | application/json               |
+| Models::Errors::RTAConfigError | 422                            | application/json               |
+| Errors::APIError               | 4XX, 5XX                       | \*/\*                          |
+
+## get_rta_config
+
+Retrieve the account's real-time authorization configuration, including Moov's defaults where applicable for unset values.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/)
+you'll need to specify the `/accounts/{accountID}/issued-cards.read` scope.
+
+### Example Usage
+
+<!-- UsageSnippet language="ruby" operationID="getRTAConfig" method="get" path="/issuing/real-time-authorization/{accountID}/config" -->
+```ruby
+require 'moov_ruby'
+
+Models = ::Moov::Models
+s = ::Moov::Client.new(
+  security: Models::Components::Security.new(
+    username: '',
+    password: ''
+  )
+)
+res = s.issuing_transactions.get_rta_config(account_id: '<id>')
+
+unless res.rta_config.nil?
+  # handle response
+end
+
+```
+
+### Parameters
+
+| Parameter                                                              | Type                                                                   | Required                                                               | Description                                                            |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `account_id`                                                           | *::String*                                                             | :heavy_check_mark:                                                     | The Moov account that receives real-time authorization (RTA) messages. |
+
+### Response
+
+**[T.nilable(Models::Operations::GetRTAConfigResponse)](../../models/operations/getrtaconfigresponse.md)**
+
+### Errors
+
+| Error Type       | Status Code      | Content Type     |
+| ---------------- | ---------------- | ---------------- |
+| Errors::APIError | 4XX, 5XX         | \*/\*            |
+
+## update_rta_config
+
+Update the account's real-time authorization configuration.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/)
+you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
+
+### Example Usage
+
+<!-- UsageSnippet language="ruby" operationID="updateRTAConfig" method="patch" path="/issuing/real-time-authorization/{accountID}/config" -->
+```ruby
+require 'moov_ruby'
+
+Models = ::Moov::Models
+s = ::Moov::Client.new(
+  security: Models::Components::Security.new(
+    username: '',
+    password: ''
+  )
+)
+res = s.issuing_transactions.update_rta_config(account_id: '<id>', update_rta_config: Models::Components::UpdateRTAConfig.new)
+
+unless res.rta_config.nil?
+  # handle response
+end
+
+```
+
+### Parameters
+
+| Parameter                                                                     | Type                                                                          | Required                                                                      | Description                                                                   |
+| ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `account_id`                                                                  | *::String*                                                                    | :heavy_check_mark:                                                            | The Moov account that receives real-time authorization (RTA) messages.        |
+| `update_rta_config`                                                           | [Models::Components::UpdateRTAConfig](../../models/shared/updatertaconfig.md) | :heavy_check_mark:                                                            | N/A                                                                           |
+
+### Response
+
+**[T.nilable(Models::Operations::UpdateRTAConfigResponse)](../../models/operations/updatertaconfigresponse.md)**
+
+### Errors
+
+| Error Type                     | Status Code                    | Content Type                   |
+| ------------------------------ | ------------------------------ | ------------------------------ |
+| Models::Errors::GenericError   | 400, 409                       | application/json               |
+| Models::Errors::RTAConfigError | 422                            | application/json               |
+| Errors::APIError               | 4XX, 5XX                       | \*/\*                          |
+
+## create_rta_signing_secret
+
+Generate a new primary signing secret. The previous primary secret becomes the secondary secret, and any
+earlier secondary secret is retired. The response is the only time Moov returns the secret value.
+
+Requires an existing configuration.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/)
+you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
+
+### Example Usage
+
+<!-- UsageSnippet language="ruby" operationID="createRTASigningSecret" method="post" path="/issuing/real-time-authorization/{accountID}/signing-secrets" -->
+```ruby
+require 'moov_ruby'
+
+Models = ::Moov::Models
+s = ::Moov::Client.new(
+  security: Models::Components::Security.new(
+    username: '',
+    password: ''
+  )
+)
+res = s.issuing_transactions.create_rta_signing_secret(account_id: '<id>')
+
+unless res.created_rta_signing_secret.nil?
+  # handle response
+end
+
+```
+
+### Parameters
+
+| Parameter                                                              | Type                                                                   | Required                                                               | Description                                                            |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `account_id`                                                           | *::String*                                                             | :heavy_check_mark:                                                     | The Moov account that receives real-time authorization (RTA) messages. |
+
+### Response
+
+**[T.nilable(Models::Operations::CreateRTASigningSecretResponse)](../../models/operations/creatertasigningsecretresponse.md)**
+
+### Errors
+
+| Error Type                   | Status Code                  | Content Type                 |
+| ---------------------------- | ---------------------------- | ---------------------------- |
+| Models::Errors::GenericError | 400, 409                     | application/json             |
+| Errors::APIError             | 4XX, 5XX                     | \*/\*                        |
+
+## list_rta_signing_secrets
+
+List the account's signing secrets. Secret values are not returned.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/)
+you'll need to specify the `/accounts/{accountID}/issued-cards.read` scope.
+
+### Example Usage
+
+<!-- UsageSnippet language="ruby" operationID="listRTASigningSecrets" method="get" path="/issuing/real-time-authorization/{accountID}/signing-secrets" -->
+```ruby
+require 'moov_ruby'
+
+Models = ::Moov::Models
+s = ::Moov::Client.new(
+  security: Models::Components::Security.new(
+    username: '',
+    password: ''
+  )
+)
+res = s.issuing_transactions.list_rta_signing_secrets(account_id: '<id>')
+
+unless res.rta_signing_secrets.nil?
+  # handle response
+end
+
+```
+
+### Parameters
+
+| Parameter                                                              | Type                                                                   | Required                                                               | Description                                                            |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `account_id`                                                           | *::String*                                                             | :heavy_check_mark:                                                     | The Moov account that receives real-time authorization (RTA) messages. |
+
+### Response
+
+**[T.nilable(Models::Operations::ListRTASigningSecretsResponse)](../../models/operations/listrtasigningsecretsresponse.md)**
+
+### Errors
+
+| Error Type       | Status Code      | Content Type     |
+| ---------------- | ---------------- | ---------------- |
+| Errors::APIError | 4XX, 5XX         | \*/\*            |
+
+## retire_rta_signing_secret
+
+Retire a secondary signing secret after you stop using it to verify messages, so Moov stops signing with it.
+
+If you do not retire it, Moov retires it when you generate the next secret.
+
+You cannot retire the primary secret. Generate a new one instead.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/)
+you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
+
+### Example Usage
+
+<!-- UsageSnippet language="ruby" operationID="retireRTASigningSecret" method="delete" path="/issuing/real-time-authorization/{accountID}/signing-secrets/{signingSecretID}" -->
+```ruby
+require 'moov_ruby'
+
+Models = ::Moov::Models
+s = ::Moov::Client.new(
+  security: Models::Components::Security.new(
+    username: '',
+    password: ''
+  )
+)
+res = s.issuing_transactions.retire_rta_signing_secret(account_id: '<id>', signing_secret_id: '<id>')
+
+if res.status_code == 200
+  # handle response
+end
+
+```
+
+### Parameters
+
+| Parameter                                                              | Type                                                                   | Required                                                               | Description                                                            |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `account_id`                                                           | *::String*                                                             | :heavy_check_mark:                                                     | The Moov account that receives real-time authorization (RTA) messages. |
+| `signing_secret_id`                                                    | *::String*                                                             | :heavy_check_mark:                                                     | N/A                                                                    |
+
+### Response
+
+**[T.nilable(Models::Operations::RetireRTASigningSecretResponse)](../../models/operations/retirertasigningsecretresponse.md)**
+
+### Errors
+
+| Error Type                   | Status Code                  | Content Type                 |
+| ---------------------------- | ---------------------------- | ---------------------------- |
+| Models::Errors::GenericError | 400, 409                     | application/json             |
+| Errors::APIError             | 4XX, 5XX                     | \*/\*                        |
 
 ## list_activity
 

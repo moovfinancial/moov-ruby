@@ -1,0 +1,14 @@
+# CreatedRTASigningSecret
+
+A new signing secret, including its value. Moov returns the value only once when it is first created.
+
+
+## Fields
+
+| Field                                                                                       | Type                                                                                        | Required                                                                                    | Description                                                                                 |
+| ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `signing_secret_id`                                                                         | *::String*                                                                                  | :heavy_check_mark:                                                                          | N/A                                                                                         |
+| `status`                                                                                    | [Models::Components::RTASigningSecretStatus](../../models/shared/rtasigningsecretstatus.md) | :heavy_check_mark:                                                                          | Where a signing secret is in its rotation.                                                  |
+| `created_on`                                                                                | [DateTime](https://ruby-doc.org/stdlib-2.6.1/libdoc/date/rdoc/DateTime.html)                | :heavy_check_mark:                                                                          | N/A                                                                                         |
+| `retired_on`                                                                                | [DateTime](https://ruby-doc.org/stdlib-2.6.1/libdoc/date/rdoc/DateTime.html)                | :heavy_minus_sign:                                                                          | N/A                                                                                         |
+| `secret`                                                                                    | *::String*                                                                                  | :heavy_check_mark:                                                                          | The secret value. Store it securely. Moov does not return it again.                         |

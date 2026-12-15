@@ -14,10 +14,9 @@ module Moov
 
         # An optional override of the default card statement descriptor for a transfer. Accounts must be enabled by Moov to set this field.
         field :dynamic_descriptor, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('dynamicDescriptor') } }
-        # Specifies the nature and initiator of a transaction. 
+        # Specifies the nature and initiator of a transaction.
         #
-        # Crucial for recurring and merchant-initiated transactions as per card scheme rules. 
-        # Omit for customer-initiated e-commerce transactions.
+        # Not supported in v2026.10 and later when the source is a `card-payment`, `apple-pay`, or `google-pay` payment method.
         field :transaction_source, Crystalline::Nilable.new(Models::Components::TransactionSource), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('transactionSource'), 'decoder': ::Moov::Utils.open_enum_from_string(Models::Components::TransactionSource, true) } }
         # Requests an extended authorization hold, which keeps the funds reserved longer than the standard window.
         # The card network may not grant it; check `isExtendedAuthorizationGranted` in the response.

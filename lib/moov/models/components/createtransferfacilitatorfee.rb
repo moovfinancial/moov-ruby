@@ -15,9 +15,13 @@ module Moov
         # Total facilitator fee. Only either `total` or `markup` can be set.
         field :total, Crystalline::Nilable.new(Models::Components::AmountDecimal), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('total') } }
         # Markup facilitator fee. Only either `total` or `markup` can be set.
-        field :markup, Crystalline::Nilable.new(Models::Components::AmountDecimal), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('markup') } }
+        #
+        # Deprecated in v2026.10 and later: a card payment request that sets it returns a `400`. Use `total` instead.
+        #
+        # @deprecated true: This will be removed in a future release, please migrate away from it as soon as possible.
+        field :markup, Crystalline::Nilable.new(Models::Components::Markup), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('markup') } }
 
-        sig { params(total: T.nilable(Models::Components::AmountDecimal), markup: T.nilable(Models::Components::AmountDecimal)).void }
+        sig { params(total: T.nilable(Models::Components::AmountDecimal), markup: T.nilable(Models::Components::Markup)).void }
         def initialize(total: nil, markup: nil)
           @total = total
           @markup = markup

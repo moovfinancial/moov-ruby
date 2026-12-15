@@ -7,14 +7,14 @@
 module Moov
   module Models
     module Components
-
+      # Individual taxpayer identification number.
       class UpdateRepresentativeItin
         extend T::Sig
         include Crystalline::MetadataFields
 
-
+        # Full individual taxpayer identification number.
         field :full, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('full') } }
-
+        # Last four digits of individual taxpayer identification number.
         field :last_four, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('lastFour') } }
 
         sig { params(full: T.nilable(::String), last_four: T.nilable(::String)).void }
