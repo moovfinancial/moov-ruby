@@ -22,14 +22,17 @@ module Moov
         field :network_response_code, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('networkResponseCode') } }
 
         field :failure_code, Crystalline::Nilable.new(Models::Components::CardTransactionFailureCode), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('failureCode'), 'decoder': ::Moov::Utils.open_enum_from_string(Models::Components::CardTransactionFailureCode, true) } }
+        # A user-friendly description about the failure. Present only if failureCode is set.
+        field :failure_description, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('failureDescription') } }
 
-        sig { params(status: Models::Components::PullFromCardTransactionStatus, authorization_code: T.nilable(::String), network_transaction_id: T.nilable(::String), network_response_code: T.nilable(::String), failure_code: T.nilable(Models::Components::CardTransactionFailureCode)).void }
-        def initialize(status:, authorization_code: nil, network_transaction_id: nil, network_response_code: nil, failure_code: nil)
+        sig { params(status: Models::Components::PullFromCardTransactionStatus, authorization_code: T.nilable(::String), network_transaction_id: T.nilable(::String), network_response_code: T.nilable(::String), failure_code: T.nilable(Models::Components::CardTransactionFailureCode), failure_description: T.nilable(::String)).void }
+        def initialize(status:, authorization_code: nil, network_transaction_id: nil, network_response_code: nil, failure_code: nil, failure_description: nil)
           @status = status
           @authorization_code = authorization_code
           @network_transaction_id = network_transaction_id
           @network_response_code = network_response_code
           @failure_code = failure_code
+          @failure_description = failure_description
         end
 
         sig { params(other: T.untyped).returns(T::Boolean) }
@@ -40,6 +43,7 @@ module Moov
           return false unless @network_transaction_id == other.network_transaction_id
           return false unless @network_response_code == other.network_response_code
           return false unless @failure_code == other.failure_code
+          return false unless @failure_description == other.failure_description
           true
         end
       end

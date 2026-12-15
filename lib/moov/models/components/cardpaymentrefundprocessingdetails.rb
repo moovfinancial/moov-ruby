@@ -16,11 +16,14 @@ module Moov
         field :network_transaction_id, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('networkTransactionID') } }
 
         field :failure_code, Crystalline::Nilable.new(Models::Components::CardTransactionFailureCode), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('failureCode'), 'decoder': ::Moov::Utils.open_enum_from_string(Models::Components::CardTransactionFailureCode, true) } }
+        # A user-friendly description about the failure. Present only if failureCode is set.
+        field :failure_description, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('failureDescription') } }
 
-        sig { params(network_transaction_id: T.nilable(::String), failure_code: T.nilable(Models::Components::CardTransactionFailureCode)).void }
-        def initialize(network_transaction_id: nil, failure_code: nil)
+        sig { params(network_transaction_id: T.nilable(::String), failure_code: T.nilable(Models::Components::CardTransactionFailureCode), failure_description: T.nilable(::String)).void }
+        def initialize(network_transaction_id: nil, failure_code: nil, failure_description: nil)
           @network_transaction_id = network_transaction_id
           @failure_code = failure_code
+          @failure_description = failure_description
         end
 
         sig { params(other: T.untyped).returns(T::Boolean) }
@@ -28,6 +31,7 @@ module Moov
           return false unless other.is_a? self.class
           return false unless @network_transaction_id == other.network_transaction_id
           return false unless @failure_code == other.failure_code
+          return false unless @failure_description == other.failure_description
           true
         end
       end

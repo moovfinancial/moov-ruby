@@ -18,12 +18,15 @@ module Moov
         field :status, Models::Components::CaptureStatus, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('status'), required: true, 'decoder': ::Moov::Utils.open_enum_from_string(Models::Components::CaptureStatus, false) } }
 
         field :failure_code, Crystalline::Nilable.new(Models::Components::CardTransactionFailureCode), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('failureCode'), 'decoder': ::Moov::Utils.open_enum_from_string(Models::Components::CardTransactionFailureCode, true) } }
+        # A user-friendly description about the failure. Present only if failureCode is set.
+        field :failure_description, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('failureDescription') } }
 
-        sig { params(capture_id: ::String, status: Models::Components::CaptureStatus, failure_code: T.nilable(Models::Components::CardTransactionFailureCode)).void }
-        def initialize(capture_id:, status:, failure_code: nil)
+        sig { params(capture_id: ::String, status: Models::Components::CaptureStatus, failure_code: T.nilable(Models::Components::CardTransactionFailureCode), failure_description: T.nilable(::String)).void }
+        def initialize(capture_id:, status:, failure_code: nil, failure_description: nil)
           @capture_id = capture_id
           @status = status
           @failure_code = failure_code
+          @failure_description = failure_description
         end
 
         sig { params(other: T.untyped).returns(T::Boolean) }
@@ -32,6 +35,7 @@ module Moov
           return false unless @capture_id == other.capture_id
           return false unless @status == other.status
           return false unless @failure_code == other.failure_code
+          return false unless @failure_description == other.failure_description
           true
         end
       end

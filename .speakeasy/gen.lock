@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: c765c40c-e809-4bd2-a2c4-fcc68594a88f
 management:
-  docChecksum: 05fe8fb4e6d60580bc16e5f2af32e5b3
+  docChecksum: dd2418a5b2bcf73634e6b5cdc213d87b
   docVersion: v2026.10.00
   speakeasyVersion: 1.814.4
   generationVersion: 2.973.3
-  releaseVersion: 26.10.1
-  configChecksum: f5effc106e3805379fa41abfcbc66183
+  releaseVersion: 26.10.2
+  configChecksum: 7f287999c12f0136a66460feebce82ab
   repoURL: https://github.com/moovfinancial/moov-ruby.git
   installationURL: https://github.com/moovfinancial/moov-ruby
   published: true
 persistentEdits:
-  generation_id: b22f38a8-9907-4dc5-b4fb-969e02f5672f
-  pristine_commit_hash: a54b9ada797760a8f596b7a851c4fe49696aca64
-  pristine_tree_hash: 2b5a257485f93f9e7bb713a332be3faf520e1b0e
+  generation_id: 35ed4c73-f942-44b3-b6a8-834c3bda3fe0
+  pristine_commit_hash: 745adfc13cb88cd7624d34076d2f5f33ec8ac1bd
+  pristine_tree_hash: d967f0563fb8fd4ce1cce6fde1404c1119b211b0
 features:
   ruby:
     constsAndDefaults: 0.1.4
@@ -49,8 +49,8 @@ trackedFiles:
     pristine_git_object: b0ea40558f3ca80dcf7d30b159d34a1e5ab33440
   Gemfile.lock:
     id: 21fb5836b499
-    last_write_checksum: sha1:392401580e45e3527942d69a873e5ac2ac8f8dd9
-    pristine_git_object: e3728923bb3bc01ba0a555956b97b2d015c37d8e
+    last_write_checksum: sha1:dabf98af1ba465e251253beb8b8ebccca0f8548e
+    pristine_git_object: ded3694781278d35217403f34547837194fe39f8
   Rakefile:
     id: 44b7fa1ba503
     last_write_checksum: sha1:c572639efdae8c7b24141ee5c02d8f009e101ed8
@@ -569,8 +569,8 @@ trackedFiles:
     pristine_git_object: b320470286adbd624721bfe74f80971f372a9eaf
   docs/models/components/capture.md:
     id: 44f24df59d96
-    last_write_checksum: sha1:dcfcf985e58aa07b70b3e5574e2a0c2d8fcd7b27
-    pristine_git_object: 084624c34d9121d363ef12895e19ecf289ad36bb
+    last_write_checksum: sha1:81c2b0f037e99dd025c6201d8e14b4c1cea4675e
+    pristine_git_object: af24a3ec8db6d9fac4b7504bfb119f174796d395
   docs/models/components/capturemethod.md:
     id: 18eb2a96d1c9
     last_write_checksum: sha1:b9ae54f324d13ca7171e145cf9464f97e79a1747
@@ -689,8 +689,8 @@ trackedFiles:
     pristine_git_object: 9e5fe3aa7d26abc2959621e5e09f8a9f138e12c7
   docs/models/components/cardpaymentrefundprocessingdetails.md:
     id: fd3a20bafff3
-    last_write_checksum: sha1:83246296ce0f40ed3c10d2d4b2d10744ad460100
-    pristine_git_object: 2a1a36b016bbb8525544bb9dcc484795379c0415
+    last_write_checksum: sha1:87337d1dec021bd04d7cd2cb2e11c0fb008ca5a7
+    pristine_git_object: efe2be678978e994518112703ad59acfb9ec9d34
   docs/models/components/cardpaymentsettings.md:
     id: f3b786c9fbcc
     last_write_checksum: sha1:015ba48efe86ea813ddb6a9a1a6bd6b8727137ba
@@ -709,8 +709,8 @@ trackedFiles:
     pristine_git_object: 92775abb65b50d6e76876617cb7ca69983026e14
   docs/models/components/cardpaymenttransferprocessingdetails.md:
     id: e830c398d0de
-    last_write_checksum: sha1:21b54225d5f6e00fc81c6fbec341b0b1d9e66879
-    pristine_git_object: d8310d33169c20767ec84a204d4040a92556990a
+    last_write_checksum: sha1:c7fa1a9868a3a6b56c5147ebbcaaf4dfae8bae1e
+    pristine_git_object: 8f52778153bac85c08de549bb46434e6027f2709
   docs/models/components/cardpayouttype.md:
     id: b7deca2e0ccf
     last_write_checksum: sha1:f6a37abca3d3671db518987414454383b2ffb1f9
@@ -2229,8 +2229,8 @@ trackedFiles:
     pristine_git_object: 3e0356a585360e90bcb457927e779b30742511ce
   docs/models/components/pullfromcardtransferprocessingdetails.md:
     id: 926d489e7b8c
-    last_write_checksum: sha1:4e60a85c672f15c35ef01fad8887de8a7646ca0c
-    pristine_git_object: 4a8aa51e74351457138cbd6f9fef4b7913f2f68e
+    last_write_checksum: sha1:94f91f3045dd9ef2c6d02c77cf88d07d71f51ca2
+    pristine_git_object: 454ec8dacc1d7a0b0f5d0853459f013328b02468
   docs/models/components/pullfromgooglepaypaymentmethod.md:
     id: 02b08bc006dc
     last_write_checksum: sha1:2983726542e81751410578583322ebc1be3e0289
@@ -2305,8 +2305,8 @@ trackedFiles:
     pristine_git_object: 5e0d037187886a041f7ca3aa3d2aa5b07ee017fc
   docs/models/components/pushtocardtransferprocessingdetails.md:
     id: 97fae38f4000
-    last_write_checksum: sha1:546794227d362d84f6e477499d53d84ac88a7865
-    pristine_git_object: 341624f89d964273913b2b2d23eb1a60ce89a58a
+    last_write_checksum: sha1:8befa8bfd37545f526edc47ab788742a6efed72c
+    pristine_git_object: 4c6d523a9077b2b6136e1be3a291c7d0c83ed9dc
   docs/models/components/pushtogooglepaypaymentmethod.md:
     id: 780f4ad214b9
     last_write_checksum: sha1:90e26ff0a74351976da4df5ae8168d0acd431bac
@@ -2825,8 +2825,8 @@ trackedFiles:
     pristine_git_object: 51feae1dcce29d4c216f3cadb6d3c2d303c27563
   docs/models/components/transfereventauthorizationdetails.md:
     id: 7b6ae1bad00a
-    last_write_checksum: sha1:d98a3fa3c6da3487624b1aed638c04025942e868
-    pristine_git_object: fdf2521920ccd21280d3570dcbac971206c72294
+    last_write_checksum: sha1:2cf2ba02e3bf4c9a91712ef32c71f1ccdb255a6c
+    pristine_git_object: 9aa75cdbb9a1470e391cd4f7f70292cb5e4794af
   docs/models/components/transfereventauthorizationstatus.md:
     id: 8eece458e8e3
     last_write_checksum: sha1:adb32ef270412fb4fe61a1077aa24055811483c6
@@ -2837,12 +2837,12 @@ trackedFiles:
     pristine_git_object: 8c4a017a7b8a42e593c08a647f4d66a3a2f470e0
   docs/models/components/transfereventcapturedetails.md:
     id: 6de3049cdfca
-    last_write_checksum: sha1:36a81f04097483b8615376a7aa39a8879bc86f29
-    pristine_git_object: 8a591e0694ed130d3d29ea9129e15be2495ca113
+    last_write_checksum: sha1:91968b7ecd621f7be798e6dbdbe88fb909aa345c
+    pristine_git_object: 6944af6ce65d90c845729f12dccf59911854ee78
   docs/models/components/transfereventcardpaymentdetails.md:
     id: 495977e8e13f
-    last_write_checksum: sha1:a8e79ecf4eecadc8878464dfabda2f851fc334f2
-    pristine_git_object: 4295a0cee5238ba3bac2f041f07496de1c90c366
+    last_write_checksum: sha1:55ef4742862db3c8eaecc8d369bd3d3ca59a4c5c
+    pristine_git_object: b5d59a228cd2f7a131724e47d62eaa1a97f54307
   docs/models/components/transfereventdetails.md:
     id: bd57a987c818
     last_write_checksum: sha1:aa5c8d8fc02ff07d006063b47f46a7103920a401
@@ -2857,16 +2857,16 @@ trackedFiles:
     pristine_git_object: 4849ea69abc0c82b7315a5c10a663f587b286a0b
   docs/models/components/transfereventpullfromcarddetails.md:
     id: abc77abd4e11
-    last_write_checksum: sha1:f7436f5a47c912607345bedc32ae9b6ebdc3cc75
-    pristine_git_object: 7fad7c1d205c4ef1bcc790ebea9616ed25399bda
+    last_write_checksum: sha1:7de6e1f3d538012c1d0805ee44d5987ed6a2e910
+    pristine_git_object: 88868b1648018c46fd0b855f595fbddb51fb02fd
   docs/models/components/transfereventpushtocarddetails.md:
     id: 8f138ba05e8e
-    last_write_checksum: sha1:91d46961436c8bb4b59c496a5b3e74eb0a4cf97c
-    pristine_git_object: 631dcf9c9aa6a70a527c26cde394bbcf4a17306f
+    last_write_checksum: sha1:5c621270aed9a483b3056a993a6e505a49850d92
+    pristine_git_object: fd59c1a5f542027ab46d6900fa844914c5859c52
   docs/models/components/transfereventrefunddetails.md:
     id: 7e12840cced2
-    last_write_checksum: sha1:e457cd5faca9f8f7ecf8e6140b4df4a673e313e2
-    pristine_git_object: 8f889e826dd04c4ee8ad63cd1038e8d413ab847b
+    last_write_checksum: sha1:39a4aa2eb9d26697f33cc7563e19d62994849b0f
+    pristine_git_object: d7d9febb8af3a8c7a0b01403fdd9c7b4aa6c90e7
   docs/models/components/transfereventtransferdetails.md:
     id: e5532862cc86
     last_write_checksum: sha1:5e3bc7a97dac6052a4e03f352b9e4b697151d046
@@ -6557,12 +6557,12 @@ trackedFiles:
     pristine_git_object: f040a0ffe7896876c2dbcc1f6a7a43d3891513a3
   lib/moov/models/components/capture.rb:
     id: 2511c33e1c72
-    last_write_checksum: sha1:e61990fb37a954e1c382245c4b76dd8d6b48ddb8
-    pristine_git_object: 77a8cf3ffabb9bfca33afee534a565ff4af0f74a
+    last_write_checksum: sha1:d6f9bb4a9e30d6ee4cab34004993ec253e6c2263
+    pristine_git_object: 9aadc8cfa0384fdc56e8cbf4227c3b9d88ebbbd7
   lib/moov/models/components/capture.rbi:
     id: c6f3ca5854d8
-    last_write_checksum: sha1:88b972dafefba2cabb2db7acd15103121c0b5686
-    pristine_git_object: ab10f0cfb5c133b3a9b550bf742d802ea25d6e04
+    last_write_checksum: sha1:161f48c658b144f5bbe21342953825ed716dbaec
+    pristine_git_object: 3c7d38909a5801e2e9c94b70bdfb95b79a851f30
   lib/moov/models/components/capturemethod.rb:
     id: b848387f50eb
     last_write_checksum: sha1:6a33969be64540bb3dd3b91ea6df712bc7a696f5
@@ -6797,12 +6797,12 @@ trackedFiles:
     pristine_git_object: 039c180173bb540a634bd99173315fe4340c1f10
   lib/moov/models/components/cardpaymentrefundprocessingdetails.rb:
     id: bab986cba9d6
-    last_write_checksum: sha1:d7777f518b23e2ef5578e234ef8b794379b6e712
-    pristine_git_object: bff88570ef8ac487da88071d39ba72a46cf92a30
+    last_write_checksum: sha1:cf306c4ec9e972e2de312b857c6813c761ef6371
+    pristine_git_object: 6291165d123381394b6b591801dcaae71b590399
   lib/moov/models/components/cardpaymentrefundprocessingdetails.rbi:
     id: e78b931ec9b1
-    last_write_checksum: sha1:a65bf30d8be84d126873641cf3b171ff1698d734
-    pristine_git_object: 90399da83d7fc6c1e4f86016024bc7a0e2cee4fb
+    last_write_checksum: sha1:2501245bf3f5ebff05ff4f45e182a8b322a35219
+    pristine_git_object: 4d11e1203bbd2bf5ad1a5fccbefe6c919f17364a
   lib/moov/models/components/cardpaymentsettings.rb:
     id: d3dbd3e8d8e2
     last_write_checksum: sha1:94b75c1269450698464470805666c9691bf02eae
@@ -6837,12 +6837,12 @@ trackedFiles:
     pristine_git_object: 5ca32a7ec1cd2fdd23c877b69e2e350159becc81
   lib/moov/models/components/cardpaymenttransferprocessingdetails.rb:
     id: ad8b33b76a4e
-    last_write_checksum: sha1:31c5e7e0b4330b65cb6b02019848f1e38555b204
-    pristine_git_object: 08bd26e6b2306f29feef21cc4e8d7b3d7093b4e7
+    last_write_checksum: sha1:1b2a1ac4b9060d0bf936fdb4adc728b38f7cb8f0
+    pristine_git_object: e6a756f0dd6a0d63b1bde02a3be9857547dc886e
   lib/moov/models/components/cardpaymenttransferprocessingdetails.rbi:
     id: 179814c6337b
-    last_write_checksum: sha1:86b0c517a505026bf7f634767f77372880a7b6a1
-    pristine_git_object: 7b361ec5462afffbc3d10aeed0e7cf29c5a07e3c
+    last_write_checksum: sha1:488a72c3385b06dc844d3c7e56b375193f1bed91
+    pristine_git_object: b14b6602571a7e4b82331b225bb59818df4fd21b
   lib/moov/models/components/cardpayouttype.rb:
     id: 2c098c2ffb9e
     last_write_checksum: sha1:05461593b7dd4f0021402b1ece50f7937807c541
@@ -9877,12 +9877,12 @@ trackedFiles:
     pristine_git_object: d32095de41bdc66216177f1057a25e40e855fce3
   lib/moov/models/components/pullfromcardtransferprocessingdetails.rb:
     id: "312147263879"
-    last_write_checksum: sha1:7e4cb950193bdb917c3e86b7a894446323794183
-    pristine_git_object: cf945827efb7ac3766b26083e85f1695a8a2ea82
+    last_write_checksum: sha1:8716c5eb1a50d3be728e365aebd8199156f94cf2
+    pristine_git_object: b44fe9f0ca269b88dbe2ab876709e57bc8ef18db
   lib/moov/models/components/pullfromcardtransferprocessingdetails.rbi:
     id: 5548a8170173
-    last_write_checksum: sha1:c5a68fd9fed5fccd8fdfca1de7275afc10d7e0ab
-    pristine_git_object: 068378f3857de68b75478ce1e11460cd38497241
+    last_write_checksum: sha1:efc19490ff200e7266609dc474564f6dfe0d39f5
+    pristine_git_object: 6aadf9f3be8512d263faf269a76c5e16ea767f92
   lib/moov/models/components/pullfromgooglepaypaymentmethod.rb:
     id: b46a125e42ec
     last_write_checksum: sha1:2b898c2d241a279c7e4c259bd334d0e7026301e9
@@ -10029,12 +10029,12 @@ trackedFiles:
     pristine_git_object: 117f4a4b6ff3ccf98ce83f1f11be011e9846e924
   lib/moov/models/components/pushtocardtransferprocessingdetails.rb:
     id: 6bae398dfed2
-    last_write_checksum: sha1:d55e0508570da48bbd527b9d434e4adba294fefd
-    pristine_git_object: 6b89c092fd9d69fd7cc8baa107e28daab8924453
+    last_write_checksum: sha1:58dffba630ed2c67b77d5a1f649658e3f36ee5e8
+    pristine_git_object: b59211fad53a71989e8cde91216a4447ba1859ab
   lib/moov/models/components/pushtocardtransferprocessingdetails.rbi:
     id: 76b9f169ff45
-    last_write_checksum: sha1:882d435aadd107e64eeaa3721e130a78c7017316
-    pristine_git_object: 528b63901dc01e4dc6a863fb508f7942435864ca
+    last_write_checksum: sha1:23e6bc1ed4e376ae206897716cc2ea42b077e133
+    pristine_git_object: 30e8bd0a4e06bdac23911f8500c291af2693cc86
   lib/moov/models/components/pushtogooglepaypaymentmethod.rb:
     id: fef27cc8bb4f
     last_write_checksum: sha1:cc9ff5aaab0fdacfdfb733224aaa3b63bf912e3c
@@ -11069,12 +11069,12 @@ trackedFiles:
     pristine_git_object: df65e6721e8a5b3309e7453ad28cc1694b9a807b
   lib/moov/models/components/transfereventauthorizationdetails.rb:
     id: ec292abb60fd
-    last_write_checksum: sha1:17f5629fe6581abd00bc97c4c74da9d7393e0d31
-    pristine_git_object: 49ab68af67089ac1a45742c71ab6b443aba850d4
+    last_write_checksum: sha1:25cb45ad2377db096d1ab19fbc57ce10759fbd98
+    pristine_git_object: 6ab991dd7619e76a6a30bdd6c39ee8c7f0aecfa0
   lib/moov/models/components/transfereventauthorizationdetails.rbi:
     id: e3e14bbefe8d
-    last_write_checksum: sha1:a24be0821541175ea3a457ddc99d18b605f7166a
-    pristine_git_object: 3226fae37a5d7c01d5f18e9221b48cf72111d3eb
+    last_write_checksum: sha1:91a1fea290f0ced64c86d37104b53349d1da4b2e
+    pristine_git_object: bd8672625d93c3e9edfa69b18df8bec69c4b5124
   lib/moov/models/components/transfereventauthorizationstatus.rb:
     id: 8b73aca4e04f
     last_write_checksum: sha1:a11eb5ab2fae0de9239ce11370561c4c95ad41f3
@@ -11093,20 +11093,20 @@ trackedFiles:
     pristine_git_object: 81f30fda4bf1e1e2717d37fb7a0a41e8a385f4e7
   lib/moov/models/components/transfereventcapturedetails.rb:
     id: 17bf96da2149
-    last_write_checksum: sha1:971599c1ab1c22775ba154e400bca839301e620b
-    pristine_git_object: a3d60d01ed941643ab37a3dd58fbae3031f90881
+    last_write_checksum: sha1:8ad7787992ea83dc70ab34714b7c081b00db1e5d
+    pristine_git_object: c1447e93765f90e9d758bb0802131397f19f461b
   lib/moov/models/components/transfereventcapturedetails.rbi:
     id: 63480ff1dc8d
-    last_write_checksum: sha1:5da9905b2cda3bddc30a28b7c7defba090dd1b34
-    pristine_git_object: c2038faedf9e360cb5dfaa677602177384765c5a
+    last_write_checksum: sha1:2ecbbf92ac8824b7f2888c61860fa7cb94e84e06
+    pristine_git_object: 9851774a4f5a5569d0be38a9e8fb9b7e6cae89fe
   lib/moov/models/components/transfereventcardpaymentdetails.rb:
     id: 806d0b7fef96
-    last_write_checksum: sha1:3806e4b5de713ef0d647af3dda9f8f2505442a35
-    pristine_git_object: 0a67b5aaf00c1be6a93803750c4591693e36809b
+    last_write_checksum: sha1:0695d44abc819efe27fafb8c42d1a3fcb25592d3
+    pristine_git_object: df90d1b3add0c21cc2bee89f10e1bdb4a9210b71
   lib/moov/models/components/transfereventcardpaymentdetails.rbi:
     id: 4bbcc204568d
-    last_write_checksum: sha1:d0eaa6bd7c73c0656056c381c52467ac1134983e
-    pristine_git_object: cd557dcc3fed09c8295dd52d265c9fd5d3bb3f45
+    last_write_checksum: sha1:99b78734b29dc39d2522e2eae47462dd46688529
+    pristine_git_object: 748d9131fc64d49372120357a264c452bfd9e2c6
   lib/moov/models/components/transfereventdetails.rb:
     id: 1417ee2f669a
     last_write_checksum: sha1:56801f1799bb2e7f0e78eba1b21d82db5de0c3f1
@@ -11133,28 +11133,28 @@ trackedFiles:
     pristine_git_object: 0f4e6e9fafc94604d9a3dc67ba13b6bee5589b71
   lib/moov/models/components/transfereventpullfromcarddetails.rb:
     id: fa34ef5b7a96
-    last_write_checksum: sha1:28d327d6132ae60122565b5535dd67a44fa048a3
-    pristine_git_object: adb9c9a65fac01f69f4569b7d39561a3e0689371
+    last_write_checksum: sha1:d6431175c677c6a04904c9432fe31306fae6b57f
+    pristine_git_object: 8d2d22d23c0812d6481255a7cc83f0c1ea0d7005
   lib/moov/models/components/transfereventpullfromcarddetails.rbi:
     id: 9bb47cff2000
-    last_write_checksum: sha1:391c20bad72062bd4a2dffd684c0e431c6571fd9
-    pristine_git_object: 3b883943bf8d2aece957ead9e80d4d0065707ea6
+    last_write_checksum: sha1:59c342152ce1902d5ddbadf53882b5e81fa5ee96
+    pristine_git_object: d1f88509c4adb1dc99fa35e42ae28e339b98e1b1
   lib/moov/models/components/transfereventpushtocarddetails.rb:
     id: e8b5c7f90456
-    last_write_checksum: sha1:090081014df0320823173bf09b9c369dc838ec97
-    pristine_git_object: f6d0b1d6bb7c09c44800761079cbc881e3202023
+    last_write_checksum: sha1:a46d7933b158a3b56ebfaffb3397857868f27de5
+    pristine_git_object: 6c523803c3347144f2e1d22de4bed1e9339b0c4a
   lib/moov/models/components/transfereventpushtocarddetails.rbi:
     id: cfb91197ef13
-    last_write_checksum: sha1:142c9b809a35771acd0a058563e3741e7f312b7d
-    pristine_git_object: 6ad0dc93da595afe146749228fbbe00464b428d6
+    last_write_checksum: sha1:ff28fa07b418ced17d21c0b5c68bb24b49683612
+    pristine_git_object: e2d4713fc43d142396f7b33e3e6355583e4800b9
   lib/moov/models/components/transfereventrefunddetails.rb:
     id: 76b4ca645af7
-    last_write_checksum: sha1:9a3e1d086e31602c85584331f8ad9ff07f139173
-    pristine_git_object: 9d043dcaa4e3820a312904f1b400842fdd572c1d
+    last_write_checksum: sha1:fbb0fe1a36123bcd5eaef6526f14a60003ad0639
+    pristine_git_object: c2f4fff35c3d6a0197f1b38a4eb915eafd69c454
   lib/moov/models/components/transfereventrefunddetails.rbi:
     id: a68724d9322f
-    last_write_checksum: sha1:c087f3e2006ef4b327a8e07453efe37ebac286b7
-    pristine_git_object: d4ff6a288829d6ba8dcdf7722cb09ca55ecc3051
+    last_write_checksum: sha1:ff016b6dce7361099b1df5bda12929f6d1d14aeb
+    pristine_git_object: cf701677c8322e1ede5f45479b58a6cdd69bdd3c
   lib/moov/models/components/transfereventtransferdetails.rb:
     id: a4a4dc7513d4
     last_write_checksum: sha1:880dd0be1c201fc2c27d329189e93fe5638d872b
@@ -15961,8 +15961,8 @@ trackedFiles:
     pristine_git_object: 34c0b38deb2a92357b3e318db0a50a2c4e84badc
   lib/moov/sdkconfiguration.rb:
     id: c6059f45ee20
-    last_write_checksum: sha1:be08fc46f5b19734858456a2e129de859d36cabc
-    pristine_git_object: d82ea2f0e5efb49eb8597af7e3b893366b94da77
+    last_write_checksum: sha1:6eb89467616788509432d7328bfd08839fbd8528
+    pristine_git_object: 5d9483d5161098db5ea014ab72f7ff9514f957b4
   lib/moov/sdkconfiguration.rbi:
     id: 3c3547d78eff
     last_write_checksum: sha1:6b0cc82af124307a7cea1fabbd72d7abde0081a8
@@ -16045,8 +16045,8 @@ trackedFiles:
     pristine_git_object: baba02e34dc7be67fa39fafbfcd08afcd0332d96
   moov_ruby.gemspec:
     id: 3f3a3625c41a
-    last_write_checksum: sha1:499d5b4d832533b5cca0f8266aade175c118f2fd
-    pristine_git_object: 5d4a3ec282812c8a7dee28c397ede359fc7309f4
+    last_write_checksum: sha1:e1a5ca4ec25219471894d92ff765b043e5560d75
+    pristine_git_object: ea5ec2fc3983222ac3a0cb596791867eaf878e61
   sorbet/config:
     id: 59392da43f94
     last_write_checksum: sha1:d02b32628dad70edc5929a9b9801d5e2dca15d40
@@ -18995,7 +18995,7 @@ examples:
         "400":
           application/json: {"error": "<value>"}
 examplesVersion: 1.0.2
-releaseNotes: "## Ruby SDK Changes:\n* `client.accounts.get_network_i_ds()`: **Added**\n* `client.transfers.create()`: \n  *  `request.create_transfer` **Changed**\n  *  `response` **Changed**\n  *  `error.source.capture_id` **Added**\n* `client.transfers.list()`:  `response.[].source.capture_id` **Added**\n* `client.transfers.batch_get_transfers()`:  `response.Map<Transfer>.source.capture_id` **Added**\n* `client.transfers.get()`:  `response.source.capture_id` **Added**\n* `client.transfers.update()`:  `response.source.capture_id` **Added**\n"
+releaseNotes: "## Ruby SDK Changes:\n* `client.transfers.create()`: \n  *  `response` **Changed**\n  *  `error.processing_details` **Changed**\n* `client.transfers.list()`:  `response.[].processing_details` **Changed**\n* `client.transfers.batch_get_transfers()`:  `response.Map<Transfer>.processing_details` **Changed**\n* `client.transfers.get()`:  `response.processing_details` **Changed**\n* `client.transfers.update()`:  `response.processing_details` **Changed**\n* `client.transfers.create_capture()`:  `response.failure_description` **Added**\n* `client.transfers.list_captures()`:  `response.[].failure_description` **Added**\n* `client.transfers.get_capture()`:  `response.failure_description` **Added**\n* `client.transfers.list_transfer_events()`:  `response.[].details` **Changed**\n* `client.transfers.initiate_refund()`: \n  *  `response` **Changed**\n  *  `error.processing_details.card_payment.failure_description` **Added**\n* `client.transfers.list_refunds()`:  `response.[].processing_details.card_payment.failure_description` **Added**\n* `client.transfers.get_refund()`:  `response.processing_details.card_payment.failure_description` **Added**\n* `client.transfers.create_reversal()`:  `response.union(ReversedWithRefund).refund.processing_details.card_payment.failure_description` **Added**\n"
 generatedFiles:
   - .gitattributes
   - .rubocop.yml
