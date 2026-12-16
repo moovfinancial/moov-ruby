@@ -20,15 +20,18 @@ module Moov
         field :network_transaction_id, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('networkTransactionID') } }
 
         field :failure_code, Crystalline::Nilable.new(Models::Components::CardTransactionFailureCode), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('failureCode'), 'decoder': ::Moov::Utils.open_enum_from_string(Models::Components::CardTransactionFailureCode, true) } }
+        # A user-friendly description about the failure. Present only if failureCode is set.
+        field :failure_description, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('failureDescription') } }
         # The retrieval reference number assigned by the card network to the card payment.
         field :retrieval_reference_number, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('retrievalReferenceNumber') } }
 
-        sig { params(status: T.nilable(Models::Components::CardPaymentTransactionStatus), authorization_code: T.nilable(::String), network_transaction_id: T.nilable(::String), failure_code: T.nilable(Models::Components::CardTransactionFailureCode), retrieval_reference_number: T.nilable(::String)).void }
-        def initialize(status: nil, authorization_code: nil, network_transaction_id: nil, failure_code: nil, retrieval_reference_number: nil)
+        sig { params(status: T.nilable(Models::Components::CardPaymentTransactionStatus), authorization_code: T.nilable(::String), network_transaction_id: T.nilable(::String), failure_code: T.nilable(Models::Components::CardTransactionFailureCode), failure_description: T.nilable(::String), retrieval_reference_number: T.nilable(::String)).void }
+        def initialize(status: nil, authorization_code: nil, network_transaction_id: nil, failure_code: nil, failure_description: nil, retrieval_reference_number: nil)
           @status = status
           @authorization_code = authorization_code
           @network_transaction_id = network_transaction_id
           @failure_code = failure_code
+          @failure_description = failure_description
           @retrieval_reference_number = retrieval_reference_number
         end
 
@@ -39,6 +42,7 @@ module Moov
           return false unless @authorization_code == other.authorization_code
           return false unless @network_transaction_id == other.network_transaction_id
           return false unless @failure_code == other.failure_code
+          return false unless @failure_description == other.failure_description
           return false unless @retrieval_reference_number == other.retrieval_reference_number
           true
         end

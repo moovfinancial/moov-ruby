@@ -18,4 +18,6 @@ class Moov::Models::Components::PullFromCardTransferProcessingDetails
   def network_response_code=(str_); end
   def failure_code(); end
   def failure_code=(str_); end
+  def failure_description(); end
+  def failure_description=(str_); end
 end

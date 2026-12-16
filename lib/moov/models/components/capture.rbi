@@ -32,4 +32,6 @@ class Moov::Models::Components::Capture
   def facilitator_fee_amount=(str_); end
   def failure_code(); end
   def failure_code=(str_); end
+  def failure_description(); end
+  def failure_description=(str_); end
 end

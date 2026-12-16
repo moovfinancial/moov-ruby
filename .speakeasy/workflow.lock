@@ -2,18 +2,18 @@ speakeasyVersion: 1.814.4
 sources:
     latest:
         sourceNamespace: api-dev
-        sourceRevisionDigest: sha256:6726de6cb72cd4486292163b6d7a98366cb04cd5680fa98c87daab858e2e1172
-        sourceBlobDigest: sha256:2e85ae6b906c114bd1293409c84dc8018805e5ed9a172f8e0b0ddce052c31100
+        sourceRevisionDigest: sha256:3f412e37d9f274612f0ddb277cf30d67fda70fa478b38a09e59f1530598b7929
+        sourceBlobDigest: sha256:5896cd70d6d8f09239e8916ed46774b65749b15bb2fc0f152b1a5aa3df726635
         tags:
             - latest
 targets:
     moov:
         source: latest
         sourceNamespace: api-dev
-        sourceRevisionDigest: sha256:6726de6cb72cd4486292163b6d7a98366cb04cd5680fa98c87daab858e2e1172
-        sourceBlobDigest: sha256:2e85ae6b906c114bd1293409c84dc8018805e5ed9a172f8e0b0ddce052c31100
+        sourceRevisionDigest: sha256:3f412e37d9f274612f0ddb277cf30d67fda70fa478b38a09e59f1530598b7929
+        sourceBlobDigest: sha256:5896cd70d6d8f09239e8916ed46774b65749b15bb2fc0f152b1a5aa3df726635
         codeSamplesNamespace: dev-ruby-code-samples
-        codeSamplesRevisionDigest: sha256:602e109550aa008bf47659a911506406c6c1abdc61fbf4d20f81f32b3acc2654
+        codeSamplesRevisionDigest: sha256:093d00ccffdf74a9c1ee416fc495b4c20fc4bd6cb2c4cc3ce4148b604d51d3a4
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest
