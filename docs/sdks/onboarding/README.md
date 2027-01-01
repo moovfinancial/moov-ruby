@@ -43,6 +43,7 @@ s = ::Moov::Client.new(
 )
 
 req = Models::Components::OnboardingInviteRequest.new(
+  terms_of_service_url: 'https://example.com/terms-of-service',
   scopes: [
     Models::Components::ApplicationScope::ACCOUNTS_READ,
   ],

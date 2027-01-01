@@ -7,7 +7,7 @@
 module Moov
   module Models
     module Components
-      # The entity that generated the fee.
+      # Object indicating what generated the fee (TransferID, CardID, DisputeID, AccountID, or BankAccountID).
       class GeneratedBy
         extend T::Sig
         include Crystalline::MetadataFields

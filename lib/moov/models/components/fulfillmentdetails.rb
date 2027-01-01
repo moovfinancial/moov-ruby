@@ -7,18 +7,18 @@
 module Moov
   module Models
     module Components
-
+      # Details about how the business fulfills orders.
       class FulfillmentDetails
         extend T::Sig
         include Crystalline::MetadataFields
 
-
+        # Whether the business sells physical goods.
         field :has_physical_goods, Crystalline::Boolean.new, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('hasPhysicalGoods'), required: true } }
-
+        # Whether the business ships products to its customers.
         field :is_shipping_product, Crystalline::Boolean.new, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('isShippingProduct'), required: true } }
-
+        # The typical number of days it takes to ship an order.
         field :shipment_duration_days, ::Integer, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('shipmentDurationDays'), required: true } }
-
+        # The business's return policy.
         field :return_policy, Models::Components::ReturnPolicyType, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('returnPolicy'), required: true, 'decoder': ::Moov::Utils.open_enum_from_string(Models::Components::ReturnPolicyType, false) } }
 
         sig { params(has_physical_goods: T::Boolean, is_shipping_product: T::Boolean, shipment_duration_days: ::Integer, return_policy: Models::Components::ReturnPolicyType).void }

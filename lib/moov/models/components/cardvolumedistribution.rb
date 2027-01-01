@@ -7,18 +7,18 @@
 module Moov
   module Models
     module Components
-
+      # Describes the distribution of card transactions by payment type. Should total 100.
       class CardVolumeDistribution
         extend T::Sig
         include Crystalline::MetadataFields
 
-
+        # Percentage of card transactions that are online (e-commerce) payments. Minimum value is 0, maximum is 100.
         field :ecommerce_percentage, ::Integer, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('ecommercePercentage'), required: true } }
-
+        # Percentage of card transactions that are in-person payments with the card present. Minimum value is 0, maximum is 100.
         field :card_present_percentage, ::Integer, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('cardPresentPercentage'), required: true } }
-
+        # Percentage of card transactions that are mail or phone payments. Minimum value is 0, maximum is 100.
         field :mail_or_phone_percentage, ::Integer, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('mailOrPhonePercentage'), required: true } }
-
+        # Percentage of card transactions that are debt repayments. Minimum value is 0, maximum is 100.
         field :debt_repayment_percentage, ::Integer, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('debtRepaymentPercentage'), required: true } }
 
         sig { params(ecommerce_percentage: ::Integer, card_present_percentage: ::Integer, mail_or_phone_percentage: ::Integer, debt_repayment_percentage: ::Integer).void }

@@ -7,14 +7,14 @@
 module Moov
   module Models
     module Components
-
+      # The percentage of transactions by customer type. Should total 100.
       class VolumeByCustomerType
         extend T::Sig
         include Crystalline::MetadataFields
 
-
+        # Percentage of transactions that are business-to-business (B2B). Minimum value is 0, maximum is 100.
         field :business_to_business_percentage, ::Integer, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('businessToBusinessPercentage'), required: true } }
-
+        # Percentage of transactions that are consumer-to-business (C2B). Minimum value is 0, maximum is 100.
         field :consumer_to_business_percentage, ::Integer, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('consumerToBusinessPercentage'), required: true } }
 
         sig { params(business_to_business_percentage: ::Integer, consumer_to_business_percentage: ::Integer).void }

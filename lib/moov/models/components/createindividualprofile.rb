@@ -22,7 +22,7 @@ module Moov
         field :address, Crystalline::Nilable.new(Models::Components::Address), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('address') } }
 
         field :birth_date, Crystalline::Nilable.new(Models::Components::BirthDate), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('birthDate') } }
-
+        # A government ID, such as an SSN or ITIN.
         field :government_id, Crystalline::Nilable.new(Models::Components::GovernmentID), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('governmentID') } }
 
         sig { params(name: Models::Components::IndividualName, phone: T.nilable(Models::Components::PhoneNumber), email: T.nilable(::String), address: T.nilable(Models::Components::Address), birth_date: T.nilable(Models::Components::BirthDate), government_id: T.nilable(Models::Components::GovernmentID)).void }

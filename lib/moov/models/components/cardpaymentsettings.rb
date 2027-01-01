@@ -12,7 +12,7 @@ module Moov
         extend T::Sig
         include Crystalline::MetadataFields
 
-        # The description that shows up on credit card transactions. This will default to the accounts display name on account creation.
+        # The description that shows up on credit card transactions. This will default to the account's display name on account creation. If `displayName` is longer than 22 characters, it will be truncated.
         field :statement_descriptor, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('statementDescriptor') } }
 
         sig { params(statement_descriptor: T.nilable(::String)).void }
