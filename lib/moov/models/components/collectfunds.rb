@@ -7,14 +7,14 @@
 module Moov
   module Models
     module Components
-
+      # Underwriting data for the collect-funds capabilities, grouped by payment method.
       class CollectFunds
         extend T::Sig
         include Crystalline::MetadataFields
 
-
+        # Underwriting data for the `collect-funds.ach` capability.
         field :ach, Crystalline::Nilable.new(Models::Components::CollectFundsAch), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('ach') } }
-
+        # Underwriting data for the `collect-funds.card-payments` capability.
         field :card_payments, Crystalline::Nilable.new(Models::Components::CollectFundsCardPayments), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('cardPayments') } }
 
         sig { params(ach: T.nilable(Models::Components::CollectFundsAch), card_payments: T.nilable(Models::Components::CollectFundsCardPayments)).void }

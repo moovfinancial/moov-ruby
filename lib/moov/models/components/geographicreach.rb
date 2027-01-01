@@ -7,7 +7,7 @@
 module Moov
   module Models
     module Components
-
+      # GeographicReach - Where the business's customers are located.
       class GeographicReach
         include ::Crystalline::Enum
         enums do

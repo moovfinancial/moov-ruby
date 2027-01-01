@@ -28,14 +28,14 @@ module Moov
         field :created_on, ::DateTime, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('createdOn'), required: true, 'decoder': ::Moov::Utils.datetime_from_iso_format(false) } }
         # Optional URL to redirect the user to after they complete the onboarding process.
         field :return_url, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('returnURL') } }
-        # The terms of service URL set by the inviter.
+        # Your terms of service URL.
         field :terms_of_service_url, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('termsOfServiceURL') } }
         #   List of [scopes](https://docs.moov.io/api/authentication/scopes/) you grant to allow being used 
         #   by the new account on yourself. These values are used to determine what the account onboarded can do.
         field :grant_scopes, Crystalline::Nilable.new(Crystalline::Array.new(Models::Components::ApplicationScope)), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('grantScopes') } }
         # The account ID of the account that redeemed the invite.
         field :redeemed_account_id, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('redeemedAccountID') } }
-
+        # Account details used to prefill the onboarding form for the invitee, as set by the inviter.
         field :prefill, Crystalline::Nilable.new(Models::Components::CreateAccount), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('prefill') } }
         # The account that created the onboarding invite.
         field :partner, Crystalline::Nilable.new(Models::Components::OnboardingPartnerAccount), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('partner') } }
