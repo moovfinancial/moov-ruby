@@ -12,7 +12,7 @@ module Moov
         extend T::Sig
         include Crystalline::MetadataFields
 
-
+        # Estimated transaction activity for push-to-card transfers.
         field :estimated_activity, Crystalline::Nilable.new(Models::Components::EstimatedActivity), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('estimatedActivity') } }
 
         sig { params(estimated_activity: T.nilable(Models::Components::EstimatedActivity)).void }

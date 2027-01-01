@@ -7,18 +7,18 @@
 module Moov
   module Models
     module Components
-
+      # Validation errors for `cardVolumeDistribution`.
       class CardVolumeDistributionError
         extend T::Sig
         include Crystalline::MetadataFields
 
-
+        # Error message for `ecommercePercentage`.
         field :ecommerce_percentage, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('ecommercePercentage') } }
-
+        # Error message for `cardPresentPercentage`.
         field :card_present_percentage, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('cardPresentPercentage') } }
-
+        # Error message for `mailOrPhonePercentage`.
         field :mail_or_phone_percentage, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('mailOrPhonePercentage') } }
-
+        # Error message for `debtRepaymentPercentage`.
         field :debt_repayment_percentage, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('debtRepaymentPercentage') } }
 
         sig { params(ecommerce_percentage: T.nilable(::String), card_present_percentage: T.nilable(::String), mail_or_phone_percentage: T.nilable(::String), debt_repayment_percentage: T.nilable(::String)).void }

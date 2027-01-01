@@ -16,7 +16,7 @@ module Moov
         field :industry, ::String, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('industry'), required: true } }
         # Display name of the industry
         field :display_name, ::String, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('displayName'), required: true } }
-        # Category slug
+        # Identifier for the broader category the industry belongs to.
         field :category, ::String, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('category'), required: true } }
         # Human-readable category label
         field :category_display_name, ::String, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('categoryDisplayName'), required: true } }

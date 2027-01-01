@@ -7,16 +7,16 @@
 module Moov
   module Models
     module Components
-
+      # The percentage of transactions by customer type. The percentages should total 100.
       class VolumeShareByCustomerType
         extend T::Sig
         include Crystalline::MetadataFields
 
-
+        # Percentage of transactions with business customers (B2B). Minimum value is 0, maximum is 100.
         field :business, Crystalline::Nilable.new(::Integer), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('business') } }
-
+        # Percentage of transactions with consumers (B2C). Minimum value is 0, maximum is 100.
         field :consumer, Crystalline::Nilable.new(::Integer), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('consumer') } }
-
+        # Percentage of transactions that are person-to-person (P2P). Minimum value is 0, maximum is 100.
         field :p2p, Crystalline::Nilable.new(::Integer), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('p2p') } }
 
         sig { params(business: T.nilable(::Integer), consumer: T.nilable(::Integer), p2p: T.nilable(::Integer)).void }

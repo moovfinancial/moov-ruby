@@ -7,12 +7,12 @@
 module Moov
   module Models
     module Components
-
+      # Underwriting data for the `send-funds.push-to-card` capability.
       class SendFundsPushToCard
         extend T::Sig
         include Crystalline::MetadataFields
 
-
+        # Estimated transaction activity for sending funds through push-to-card transfers.
         field :estimated_activity, Crystalline::Nilable.new(Models::Components::EstimatedActivity), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('estimatedActivity') } }
 
         sig { params(estimated_activity: T.nilable(Models::Components::EstimatedActivity)).void }

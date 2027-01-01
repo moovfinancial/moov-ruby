@@ -14,7 +14,7 @@ module Moov
 
         # User provided settings to manage card payments. This data is only allowed on a business account.
         field :card_payment, Crystalline::Nilable.new(Models::Components::CardPaymentSettings), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('cardPayment') } }
-
+        # User provided settings to manage ACH payments.
         field :ach_payment, Crystalline::Nilable.new(Models::Components::ACHPaymentSettings), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('achPayment') } }
 
         sig { params(card_payment: T.nilable(Models::Components::CardPaymentSettings), ach_payment: T.nilable(Models::Components::ACHPaymentSettings)).void }
