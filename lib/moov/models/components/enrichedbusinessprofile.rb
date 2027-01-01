@@ -18,7 +18,7 @@ module Moov
         field :email, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('email') } }
 
         field :industry_codes, Crystalline::Nilable.new(Models::Components::EnrichedIndustryCodes), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('industryCodes') } }
-
+        # The legal name under which the entity is registered.
         field :legal_business_name, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('legalBusinessName') } }
 
         field :phone, Crystalline::Nilable.new(Models::Components::PhoneNumber), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('phone') } }

@@ -12,17 +12,17 @@ module Moov
         extend T::Sig
         include Crystalline::MetadataFields
 
-
+        # Error message for `geographicReach`.
         field :geographic_reach, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('geographicReach') } }
-
+        # Error message for `businessPresence`.
         field :business_presence, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('businessPresence') } }
 
         field :pending_litigation, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('pendingLitigation') } }
-
+        # Validation errors for `volumeShareByCustomerType`.
         field :volume_share_by_customer_type, Crystalline::Nilable.new(Models::Components::VolumeShareByCustomerTypeError), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('volumeShareByCustomerType') } }
 
         field :collect_funds, Crystalline::Nilable.new(Models::Components::CollectFundsError), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('collectFunds') } }
-
+        # Validation errors for `moneyTransfer`.
         field :money_transfer, Crystalline::Nilable.new(Models::Components::MoneyTransferError), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('moneyTransfer') } }
 
         field :send_funds, Crystalline::Nilable.new(Models::Components::SendFundsError), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('sendFunds') } }
@@ -36,11 +36,11 @@ module Moov
         field :average_transaction_size, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('averageTransactionSize') } }
 
         field :max_transaction_size, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('maxTransactionSize') } }
-
+        # Validation errors for `volumeByCustomerType`.
         field :volume_by_customer_type, Crystalline::Nilable.new(Models::Components::VolumeByCustomerTypeError), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('volumeByCustomerType') } }
-
+        # Validation errors for `cardVolumeDistribution`.
         field :card_volume_distribution, Crystalline::Nilable.new(Models::Components::CardVolumeDistributionError), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('cardVolumeDistribution') } }
-
+        # Validation errors for `fulfillment`.
         field :fulfillment, Crystalline::Nilable.new(Models::Components::FulfillmentDetailsError), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('fulfillment') } }
         # Raw HTTP response; suitable for custom response parsing
         field :raw_response, Crystalline::Nilable.new(::Faraday::Response), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('-') } }

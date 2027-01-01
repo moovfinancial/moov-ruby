@@ -22,7 +22,11 @@ module Moov
         field :app_bundle_id, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('appBundleID') } }
         # The app package name of the terminal application. Will be returned if platform is `android`.
         field :package_name, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('packageName') } }
-        # A cryptographic hash of the signing key for the application. Will be returned if platform is `android`.
+        # For Android, this field returns the original SHA-256 fingerprint as stored.
+        #
+        # Register every SHA-256 fingerprint that Play Console lists for the Play app signing key certificate. Do not register the upload key fingerprint, SHA-1 fingerprints, or fingerprints from local or debug keys (for example, those shown by `keytool -list`, `./gradlew signingReport`, or a debug keystore).
+        #
+        # From v2027.01 onward, Android responses also include `sha256Digests` with all digests and their registration statuses. In v2027.01 and later, use `sha256Digests`.
         field :sha256_digest, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('sha256Digest') } }
         # The app version code of the terminal application. Will be returned if platform is `android`.
         field :version_code, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('versionCode') } }

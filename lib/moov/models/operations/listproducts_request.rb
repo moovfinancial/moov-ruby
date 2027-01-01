@@ -20,9 +20,9 @@ module Moov
         # a product matches when the given category is anywhere in its category's breadcrumb
         # (i.e. filtering by a top-level category returns products in any of its descendants).
         field :category, Crystalline::Nilable.new(::String), { 'query_param': { 'field_name': 'category', 'style': 'form', 'explode': false } }
-
+        # The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`.
         field :skip, Crystalline::Nilable.new(::Integer), { 'query_param': { 'field_name': 'skip', 'style': 'form', 'explode': false } }
-        # Page size. When omitted, the server defaults to `200`.
+        # Maximum number of results to return per page. When omitted, the server defaults to `200`.
         field :count, Crystalline::Nilable.new(::Integer), { 'query_param': { 'field_name': 'count', 'style': 'form', 'explode': false } }
 
         sig { params(account_id: ::String, title: T.nilable(::String), category: T.nilable(::String), skip: T.nilable(::Integer), count: T.nilable(::Integer)).void }

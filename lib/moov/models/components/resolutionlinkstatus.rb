@@ -7,7 +7,7 @@
 module Moov
   module Models
     module Components
-      # ResolutionLinkStatus - The status of a resolution link.
+
       class ResolutionLinkStatus
         include ::Crystalline::Enum
         enums do

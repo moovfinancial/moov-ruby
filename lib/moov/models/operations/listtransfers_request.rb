@@ -40,9 +40,9 @@ module Moov
         field :invoice_i_ds, Crystalline::Nilable.new(Crystalline::Array.new(::String)), { 'query_param': { 'field_name': 'invoiceIDs', 'style': 'form', 'explode': false } }
         # Optional, comma-separated transfer types by which the response is filtered.
         field :transfer_types, Crystalline::Nilable.new(Crystalline::Array.new(Models::Components::TransferType)), { 'query_param': { 'field_name': 'transferTypes', 'style': 'form', 'explode': false } }
-
+        # The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`.
         field :skip, Crystalline::Nilable.new(::Integer), { 'query_param': { 'field_name': 'skip', 'style': 'form', 'explode': false } }
-        # Page size. When omitted, the server defaults to `200`.
+        # Maximum number of results to return per page. When omitted, the server defaults to `200`.
         field :count, Crystalline::Nilable.new(::Integer), { 'query_param': { 'field_name': 'count', 'style': 'form', 'explode': false } }
         # Opaque cursor from a previous response's `X-Next-Cursor` header. Reuse the same filters and `count` between pages.
         # Cannot be combined with a nonzero `skip`.

@@ -12,4 +12,6 @@ class Moov::Models::Operations::CreateReversalSimulationRequest
   def account_id=(str_); end
   def authorization_id(); end
   def authorization_id=(str_); end
+  def create_reversal_simulation(); end
+  def create_reversal_simulation=(str_); end
 end

@@ -18,11 +18,11 @@ module Moov
         field :average_transaction_size, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('averageTransactionSize') } }
 
         field :max_transaction_size, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('maxTransactionSize') } }
-
+        # Validation errors for `volumeByCustomerType`.
         field :volume_by_customer_type, Crystalline::Nilable.new(Models::Components::VolumeByCustomerTypeError), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('volumeByCustomerType') } }
-
+        # Validation errors for `cardVolumeDistribution`.
         field :card_volume_distribution, Crystalline::Nilable.new(Models::Components::CardVolumeDistributionError), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('cardVolumeDistribution') } }
-
+        # Validation errors for `fulfillment`.
         field :fulfillment, Crystalline::Nilable.new(Models::Components::FulfillmentDetailsError), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('fulfillment') } }
 
         sig { params(average_monthly_transaction_volume: T.nilable(::String), average_transaction_size: T.nilable(::String), max_transaction_size: T.nilable(::String), volume_by_customer_type: T.nilable(Models::Components::VolumeByCustomerTypeError), card_volume_distribution: T.nilable(Models::Components::CardVolumeDistributionError), fulfillment: T.nilable(Models::Components::FulfillmentDetailsError)).void }

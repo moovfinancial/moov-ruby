@@ -17,10 +17,13 @@ module Moov
         # The ID of the authorization to reverse.
         field :authorization_id, ::String, { 'path_param': { 'field_name': 'authorizationID', 'style': 'simple', 'explode': false } }
 
-        sig { params(account_id: ::String, authorization_id: ::String).void }
-        def initialize(account_id:, authorization_id:)
+        field :create_reversal_simulation, Crystalline::Nilable.new(Models::Components::CreateReversalSimulation), { 'request': { 'media_type': 'application/json' } }
+
+        sig { params(account_id: ::String, authorization_id: ::String, create_reversal_simulation: T.nilable(Models::Components::CreateReversalSimulation)).void }
+        def initialize(account_id:, authorization_id:, create_reversal_simulation: nil)
           @account_id = account_id
           @authorization_id = authorization_id
+          @create_reversal_simulation = create_reversal_simulation
         end
 
         sig { params(other: T.untyped).returns(T::Boolean) }
@@ -28,6 +31,7 @@ module Moov
           return false unless other.is_a? self.class
           return false unless @account_id == other.account_id
           return false unless @authorization_id == other.authorization_id
+          return false unless @create_reversal_simulation == other.create_reversal_simulation
           true
         end
       end

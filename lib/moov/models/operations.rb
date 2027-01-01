@@ -38,6 +38,8 @@ module Moov
       autoload :CreateDepositAccountResponse, 'moov/models/operations/createdepositaccount_response.rb'
       autoload :CreateFeePlanAgreementsRequest, 'moov/models/operations/createfeeplanagreements_request.rb'
       autoload :CreateFeePlanAgreementsResponse, 'moov/models/operations/createfeeplanagreements_response.rb'
+      autoload :CreateIncrementalSimulationRequest, 'moov/models/operations/createincrementalsimulation_request.rb'
+      autoload :CreateIncrementalSimulationResponse, 'moov/models/operations/createincrementalsimulation_response.rb'
       autoload :CreateInvoiceNotificationRequest, 'moov/models/operations/createinvoicenotification_request.rb'
       autoload :CreateInvoiceNotificationResponse, 'moov/models/operations/createinvoicenotification_response.rb'
       autoload :CreateInvoicePaymentRequest, 'moov/models/operations/createinvoicepayment_request.rb'
