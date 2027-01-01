@@ -7,12 +7,12 @@
 module Moov
   module Models
     module Components
-
+      # Terms of service acceptance is required for every Moov account that uses wallets, send-funds or collect-funds capabilities.
       class TermsOfServicePayloadUpdate
         extend T::Sig
         include Crystalline::MetadataFields
 
-
+        # Generate a token with the [Terms of Service endpoint](https://docs.moov.io/api/moov-accounts/accounts/get-tos/).
         field :token, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('token') } }
         # Describes the acceptance of the Terms of Service. All data is required, and must be from the user.
         field :manual, Crystalline::Nilable.new(Models::Components::ManualTermsOfServiceUpdate), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('manual') } }

@@ -15,9 +15,9 @@ module Moov
         # Describes the fields available when patching a profile.
         # Each object can be patched independent of patching the other fields.
         field :profile, Crystalline::Nilable.new(Models::Components::PatchProfile), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('profile') } }
-
+        # Terms of service acceptance is required for every Moov account that uses wallets, send-funds or collect-funds capabilities.
         field :terms_of_service, Crystalline::Nilable.new(Models::Components::TermsOfServicePayloadUpdate), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('termsOfService') } }
-
+        # Optional alias from a foreign/external system which can be used to reference this resource.
         field :foreign_id, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('foreignID') } }
 
         field :settings, Crystalline::Nilable.new(Models::Components::CreateAccountSettings), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('settings') } }
