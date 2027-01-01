@@ -20,6 +20,8 @@ module Moov
         field :wallet_id, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('walletID') } }
         # Timestamp when the fee was created.
         field :created_on, Crystalline::Nilable.new(::DateTime), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('createdOn'), 'decoder': ::Moov::Utils.datetime_from_iso_format(true) } }
+        # The date and time the fee was billed. Determines which statement includes the fee. Statement periods start and end in Central Time (America/Chicago). Omitted until the fee is billed.
+        field :billed_on, Crystalline::Nilable.new(::DateTime), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('billedOn'), 'decoder': ::Moov::Utils.datetime_from_iso_format(true) } }
         # Name of the fee.
         field :fee_name, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('feeName') } }
         # The fee amount.
@@ -31,12 +33,13 @@ module Moov
         # Unique identifier for this residual payment calculation.
         field :residual_id, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('residualID') } }
 
-        sig { params(fee_id: T.nilable(::String), account_id: T.nilable(::String), wallet_id: T.nilable(::String), created_on: T.nilable(::DateTime), fee_name: T.nilable(::String), amount: T.nilable(Models::Components::AmountDecimal), generated_by: T.nilable(Models::Components::GeneratedBy), fee_group: T.nilable(::String), residual_id: T.nilable(::String)).void }
-        def initialize(fee_id: nil, account_id: nil, wallet_id: nil, created_on: nil, fee_name: nil, amount: nil, generated_by: nil, fee_group: nil, residual_id: nil)
+        sig { params(fee_id: T.nilable(::String), account_id: T.nilable(::String), wallet_id: T.nilable(::String), created_on: T.nilable(::DateTime), billed_on: T.nilable(::DateTime), fee_name: T.nilable(::String), amount: T.nilable(Models::Components::AmountDecimal), generated_by: T.nilable(Models::Components::GeneratedBy), fee_group: T.nilable(::String), residual_id: T.nilable(::String)).void }
+        def initialize(fee_id: nil, account_id: nil, wallet_id: nil, created_on: nil, billed_on: nil, fee_name: nil, amount: nil, generated_by: nil, fee_group: nil, residual_id: nil)
           @fee_id = fee_id
           @account_id = account_id
           @wallet_id = wallet_id
           @created_on = created_on
+          @billed_on = billed_on
           @fee_name = fee_name
           @amount = amount
           @generated_by = generated_by
@@ -51,6 +54,7 @@ module Moov
           return false unless @account_id == other.account_id
           return false unless @wallet_id == other.wallet_id
           return false unless @created_on == other.created_on
+          return false unless @billed_on == other.billed_on
           return false unless @fee_name == other.fee_name
           return false unless @amount == other.amount
           return false unless @generated_by == other.generated_by

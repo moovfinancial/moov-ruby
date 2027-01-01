@@ -34,7 +34,7 @@ module Moov
         field :updated_on, ::DateTime, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('updatedOn'), required: true, 'decoder': ::Moov::Utils.datetime_from_iso_format(false) } }
         # Represents individual and business data necessary to facilitate the enabling of a capability for an account.
         field :requirements, Crystalline::Nilable.new(Models::Components::CapabilityRequirement), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('requirements') } }
-
+        # The reason the capability was disabled. Present when `status` is `disabled`.
         field :disabled_reason, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('disabledReason') } }
 
         field :disabled_on, Crystalline::Nilable.new(::DateTime), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('disabledOn'), 'decoder': ::Moov::Utils.datetime_from_iso_format(true) } }

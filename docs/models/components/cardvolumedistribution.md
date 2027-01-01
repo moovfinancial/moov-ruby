@@ -1,11 +1,13 @@
 # CardVolumeDistribution
 
+Describes the distribution of card transactions by payment type. Should total 100.
+
 
 ## Fields
 
-| Field                       | Type                        | Required                    | Description                 |
-| --------------------------- | --------------------------- | --------------------------- | --------------------------- |
-| `ecommerce_percentage`      | *::Integer*                 | :heavy_check_mark:          | N/A                         |
-| `card_present_percentage`   | *::Integer*                 | :heavy_check_mark:          | N/A                         |
-| `mail_or_phone_percentage`  | *::Integer*                 | :heavy_check_mark:          | N/A                         |
-| `debt_repayment_percentage` | *::Integer*                 | :heavy_check_mark:          | N/A                         |
+| Field                                                                                                                  | Type                                                                                                                   | Required                                                                                                               | Description                                                                                                            |
+| ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `ecommerce_percentage`                                                                                                 | *::Integer*                                                                                                            | :heavy_check_mark:                                                                                                     | Percentage of card transactions that are online (e-commerce) payments. Minimum value is 0, maximum is 100.             |
+| `card_present_percentage`                                                                                              | *::Integer*                                                                                                            | :heavy_check_mark:                                                                                                     | Percentage of card transactions that are in-person payments with the card present. Minimum value is 0, maximum is 100. |
+| `mail_or_phone_percentage`                                                                                             | *::Integer*                                                                                                            | :heavy_check_mark:                                                                                                     | Percentage of card transactions that are mail or phone payments. Minimum value is 0, maximum is 100.                   |
+| `debt_repayment_percentage`                                                                                            | *::Integer*                                                                                                            | :heavy_check_mark:                                                                                                     | Percentage of card transactions that are debt repayments. Minimum value is 0, maximum is 100.                          |
