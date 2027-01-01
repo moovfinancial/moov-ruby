@@ -7,7 +7,7 @@
 module Moov
   module Models
     module Components
-
+      # A government ID, such as an SSN or ITIN.
       class UpdateRepresentativeGovernmentID
         extend T::Sig
         include Crystalline::MetadataFields

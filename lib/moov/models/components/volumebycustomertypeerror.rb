@@ -7,14 +7,14 @@
 module Moov
   module Models
     module Components
-
+      # Validation errors for `volumeByCustomerType`.
       class VolumeByCustomerTypeError
         extend T::Sig
         include Crystalline::MetadataFields
 
-
+        # Error message for `businessToBusinessPercentage`.
         field :business_to_business_percentage, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('businessToBusinessPercentage') } }
-
+        # Error message for `consumerToBusinessPercentage`.
         field :consumer_to_business_percentage, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('consumerToBusinessPercentage') } }
 
         sig { params(business_to_business_percentage: T.nilable(::String), consumer_to_business_percentage: T.nilable(::String)).void }

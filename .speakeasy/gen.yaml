@@ -32,7 +32,7 @@ generation:
     generateNewTests: true
     skipResponseBodyAssertions: false
 ruby:
-  version: 25.5.23
+  version: 25.5.24
   additionalDependencies:
     development: {}
     runtime: {}

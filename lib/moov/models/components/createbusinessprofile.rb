@@ -7,7 +7,7 @@
 module Moov
   module Models
     module Components
-
+      # Note - Sole proprietors need to be onboarded as business accounts.
       class CreateBusinessProfile
         extend T::Sig
         include Crystalline::MetadataFields
@@ -18,7 +18,7 @@ module Moov
         field :doing_business_as, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('doingBusinessAs') } }
         # The type of entity represented by this business.
         field :business_type, Crystalline::Nilable.new(Models::Components::BusinessType), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('businessType'), 'decoder': ::Moov::Utils.open_enum_from_string(Models::Components::BusinessType, true) } }
-
+        # Business address - cannot be a PO box, commercial mailing receiving agency, or registered agent.
         field :address, Crystalline::Nilable.new(Models::Components::Address), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('address') } }
 
         field :phone, Crystalline::Nilable.new(Models::Components::PhoneNumber), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('phone') } }
@@ -26,7 +26,7 @@ module Moov
         field :email, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('email') } }
 
         field :website, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('website') } }
-
+        # A short description of the business.
         field :description, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('description') } }
         # An EIN (employer identification number) for the business. For sole proprietors, an SSN can be used as the EIN.
         field :tax_id, Crystalline::Nilable.new(Models::Components::TaxID), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('taxID') } }

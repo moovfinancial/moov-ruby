@@ -7,12 +7,12 @@
 module Moov
   module Models
     module Components
-
+      # User provided settings to manage ACH payments.
       class ACHPaymentSettings
         extend T::Sig
         include Crystalline::MetadataFields
 
-        # The description that shows up on ACH transactions. This will default to the account's display name on account creation.
+        # The description that shows up on ACH transactions. This will default to the account's display name on account creation. If `displayName` is longer than 16 characters, it will be truncated.
         field :company_name, ::String, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('companyName'), required: true } }
 
         sig { params(company_name: ::String).void }
