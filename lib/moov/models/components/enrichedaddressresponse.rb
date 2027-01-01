@@ -12,7 +12,7 @@ module Moov
         extend T::Sig
         include Crystalline::MetadataFields
 
-
+        # A list of addresses that match the search criteria.
         field :suggestions, Crystalline::Array.new(Models::Components::AddressSuggestion), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('suggestions'), required: true } }
 
         sig { params(suggestions: T::Array[Models::Components::AddressSuggestion]).void }

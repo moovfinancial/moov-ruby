@@ -167,8 +167,9 @@ To access this endpoint using an [access token](https://docs.moov.io/api/authent
 * [list](docs/sdks/accounts/README.md#list) - List or search accounts to which the caller is connected.
 
 All supported query parameters are optional. If none are provided the response will include all connected accounts.
-Pagination is supported via the `skip` and `count` query parameters. Searching by name and email will overlap and 
-return results based on relevance. Accounts with AccountType `guest` will not be included in the response.
+Pagination is supported via the `skip` and `count` query parameters. For example, `skip=200&count=200` returns the second page.
+
+Searching by name and email will overlap and return results based on relevance. Accounts with AccountType `guest` will not be included in the response.
 
 To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/) you'll need 
 to specify the `/accounts.read` scope.
@@ -197,8 +198,9 @@ you'll need to specify the `/accounts/{accountID}/profile.disconnect` scope.
 * [list_connected](docs/sdks/accounts/README.md#list_connected) - List or search accounts to which the caller is connected.
 
 All supported query parameters are optional. If none are provided the response will include all connected accounts.
-Pagination is supported via the `skip` and `count` query parameters. Searching by name and email will overlap and 
-return results based on relevance. Accounts with AccountType `guest` will not be included in the response.
+Pagination is supported via the `skip` and `count` query parameters. For example, `skip=200&count=200` returns the second page.
+
+Searching by name and email will overlap and return results based on relevance. Accounts with AccountType `guest` will not be included in the response.
 
 To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/) you'll need 
 to specify the `/accounts.read` scope.

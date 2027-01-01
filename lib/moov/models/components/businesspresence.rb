@@ -7,7 +7,7 @@
 module Moov
   module Models
     module Components
-
+      # BusinessPresence - How the business operates and interacts with its customers.
       class BusinessPresence
         include ::Crystalline::Enum
         enums do

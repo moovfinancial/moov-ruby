@@ -7,14 +7,14 @@
 module Moov
   module Models
     module Components
-
+      # Validation errors for `fulfillment`.
       class FulfillmentDetailsError
         extend T::Sig
         include Crystalline::MetadataFields
 
-
+        # Error message for `shipmentDurationDays`.
         field :shipment_duration_days, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('shipmentDurationDays') } }
-
+        # Error message for `returnPolicy`.
         field :return_policy, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('returnPolicy') } }
 
         sig { params(shipment_duration_days: T.nilable(::String), return_policy: T.nilable(::String)).void }

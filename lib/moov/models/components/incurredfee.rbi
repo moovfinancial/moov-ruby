@@ -16,6 +16,8 @@ class Moov::Models::Components::IncurredFee
   def wallet_id=(str_); end
   def created_on(); end
   def created_on=(str_); end
+  def billed_on(); end
+  def billed_on=(str_); end
   def fee_name(); end
   def fee_name=(str_); end
   def amount(); end

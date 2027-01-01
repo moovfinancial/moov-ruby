@@ -14,7 +14,7 @@ module Moov
 
 
         field :individual, Crystalline::Nilable.new(Models::Components::CreateIndividualProfile), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('individual') } }
-
+        # Note - Sole proprietors need to be onboarded as business accounts.
         field :business, Crystalline::Nilable.new(Models::Components::CreateBusinessProfile), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('business') } }
 
         sig { params(individual: T.nilable(Models::Components::CreateIndividualProfile), business: T.nilable(Models::Components::CreateBusinessProfile)).void }

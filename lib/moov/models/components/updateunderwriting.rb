@@ -12,17 +12,17 @@ module Moov
         extend T::Sig
         include Crystalline::MetadataFields
 
-
+        # The average transaction amount, in whole US dollars.
         field :average_transaction_size, ::Integer, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('averageTransactionSize'), required: true } }
-
+        # The largest single transaction amount, in whole US dollars.
         field :max_transaction_size, ::Integer, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('maxTransactionSize'), required: true } }
-
+        # The average total transaction volume per month, in whole US dollars.
         field :average_monthly_transaction_volume, ::Integer, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('averageMonthlyTransactionVolume'), required: true } }
-
+        # The percentage of transactions by customer type. Should total 100.
         field :volume_by_customer_type, Models::Components::VolumeByCustomerType, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('volumeByCustomerType'), required: true } }
-
+        # Describes the distribution of card transactions by payment type. Should total 100.
         field :card_volume_distribution, Models::Components::CardVolumeDistribution, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('cardVolumeDistribution'), required: true } }
-
+        # Details about how the business fulfills orders.
         field :fulfillment, Models::Components::FulfillmentDetails, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('fulfillment'), required: true } }
 
         sig { params(average_transaction_size: ::Integer, max_transaction_size: ::Integer, average_monthly_transaction_volume: ::Integer, volume_by_customer_type: Models::Components::VolumeByCustomerType, card_volume_distribution: Models::Components::CardVolumeDistribution, fulfillment: Models::Components::FulfillmentDetails).void }

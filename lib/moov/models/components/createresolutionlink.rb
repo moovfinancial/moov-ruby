@@ -12,7 +12,7 @@ module Moov
         extend T::Sig
         include Crystalline::MetadataFields
 
-        # The recipient contact information for the resolution link.
+        # Contact information for the recipient of a resolution link. Provide either `email` or `phone`, but not both.
         field :recipient, Models::Components::ResolutionLinkRecipient, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('recipient'), required: true } }
 
         sig { params(recipient: Models::Components::ResolutionLinkRecipient).void }

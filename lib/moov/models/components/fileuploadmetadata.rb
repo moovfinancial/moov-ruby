@@ -12,7 +12,7 @@ module Moov
         extend T::Sig
         include Crystalline::MetadataFields
 
-        # The representative ID that the file is for. Required when filePurpose is `representativeVerification`.
+        # The representative ID whom the file is for. Required when `filePurpose` is `representativeVerification`.
         field :representative_id, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('representative_id') } }
         # Comments or notes about the file.
         field :comment, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('comment') } }
