@@ -7,7 +7,7 @@
 module Moov
   module Models
     module Components
-      # FileStatus - The file's status.
+
       class FileStatus
         include ::Crystalline::Enum
         enums do

@@ -18,7 +18,7 @@ module Moov
         field :profile, Models::Components::CreateProfile, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('profile'), required: true } }
         # Free-form key-value pair list. Useful for storing information that is not captured elsewhere.
         field :metadata, Crystalline::Nilable.new(Crystalline::Hash.new(::Symbol, ::String)), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('metadata') } }
-
+        # Terms of service acceptance is required for every Moov account that uses wallets, send-funds or collect-funds capabilities.
         field :terms_of_service, Crystalline::Nilable.new(Models::Components::TermsOfServicePayload), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('termsOfService') } }
         # Optional alias from a foreign/external system which can be used to reference this resource.
         field :foreign_id, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('foreignID') } }

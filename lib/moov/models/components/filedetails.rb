@@ -16,21 +16,21 @@ module Moov
         field :file_id, ::String, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('fileID'), required: true } }
 
         field :file_name, ::String, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('fileName'), required: true } }
-
+        # The ID of the account the file belongs to.
         field :account_id, ::String, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('accountID'), required: true } }
         # The purpose of the file being uploaded.
         field :file_purpose, Models::Components::FilePurpose, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('filePurpose'), required: true, 'decoder': ::Moov::Utils.open_enum_from_string(Models::Components::FilePurpose, false) } }
-        # The file's status.
+
         field :file_status, Models::Components::FileStatus, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('fileStatus'), required: true, 'decoder': ::Moov::Utils.open_enum_from_string(Models::Components::FileStatus, false) } }
-
+        # Additional metadata stored with the file, as a JSON-encoded string.
         field :metadata, ::String, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('metadata'), required: true } }
-
+        # The size of the file in bytes.
         field :file_size_bytes, ::Integer, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('fileSizeBytes'), required: true } }
 
         field :created_on, ::DateTime, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('createdOn'), required: true, 'decoder': ::Moov::Utils.datetime_from_iso_format(false) } }
 
         field :updated_on, ::DateTime, { 'format_json': { 'letter_case': ::Moov::Utils.field_name('updatedOn'), required: true, 'decoder': ::Moov::Utils.datetime_from_iso_format(false) } }
-
+        # The reason for the review decision on the file, such as why it was rejected.
         field :decision_reason, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('decisionReason') } }
 
         sig { params(file_id: ::String, file_name: ::String, account_id: ::String, file_purpose: Models::Components::FilePurpose, file_status: Models::Components::FileStatus, metadata: ::String, file_size_bytes: ::Integer, created_on: ::DateTime, updated_on: ::DateTime, decision_reason: T.nilable(::String)).void }

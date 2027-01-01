@@ -7,7 +7,7 @@
 module Moov
   module Models
     module Components
-
+      # A usage-based fee charged when a specific billable event occurs.
       class BillableFee
         extend T::Sig
         include Crystalline::MetadataFields

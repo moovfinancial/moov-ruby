@@ -7,16 +7,16 @@
 module Moov
   module Models
     module Components
-
+      # Validation errors for `volumeShareByCustomerType`.
       class VolumeShareByCustomerTypeError
         extend T::Sig
         include Crystalline::MetadataFields
 
-
+        # Error message for `business`.
         field :business, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('business') } }
-
+        # Error message for `consumer`.
         field :consumer, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('consumer') } }
-
+        # Error message for `p2p`.
         field :p2p, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('p2p') } }
 
         sig { params(business: T.nilable(::String), consumer: T.nilable(::String), p2p: T.nilable(::String)).void }

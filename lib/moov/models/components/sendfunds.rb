@@ -7,18 +7,18 @@
 module Moov
   module Models
     module Components
-
+      # Underwriting data for the send-funds capabilities, grouped by payment method.
       class SendFunds
         extend T::Sig
         include Crystalline::MetadataFields
 
-
+        # Underwriting data for the `send-funds.ach` capability.
         field :ach, Crystalline::Nilable.new(Models::Components::SendFundsAch), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('ach') } }
-
+        # Underwriting data for the `send-funds.push-to-card` capability.
         field :push_to_card, Crystalline::Nilable.new(Models::Components::SendFundsPushToCard), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('pushToCard') } }
-
+        # Underwriting data for the `send-funds.rtp` capability.
         field :rtp, Crystalline::Nilable.new(Models::Components::SendFundsRtp), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('rtp') } }
-
+        # Underwriting data for the `send-funds.instant-bank` capability.
         field :instant_bank, Crystalline::Nilable.new(Models::Components::SendFundsInstantBank), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('instantBank') } }
 
         sig { params(ach: T.nilable(Models::Components::SendFundsAch), push_to_card: T.nilable(Models::Components::SendFundsPushToCard), rtp: T.nilable(Models::Components::SendFundsRtp), instant_bank: T.nilable(Models::Components::SendFundsInstantBank)).void }

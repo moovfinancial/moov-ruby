@@ -7,20 +7,20 @@
 module Moov
   module Models
     module Components
-
+      # Underwriting data for the `collect-funds.card-payments` capability.
       class CollectFundsCardPayments
         extend T::Sig
         include Crystalline::MetadataFields
 
-        # Describes the distribution of card transactions by payment method.
+        # How the business's card transactions are split across in-person, mail or phone, and online payments. The percentages must total 100.
         field :card_acceptance_methods, Crystalline::Nilable.new(Models::Components::CardAcceptanceMethods), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('cardAcceptanceMethods') } }
-
+        # Whether the business currently accepts card payments.
         field :currently_accepts_cards, Crystalline::Nilable.new(Crystalline::Boolean.new), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('currentlyAcceptsCards') } }
-
+        # Estimated transaction activity for accepting card payments.
         field :estimated_activity, Crystalline::Nilable.new(Models::Components::EstimatedActivity), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('estimatedActivity') } }
-
+        # How and when customers receive what they purchase. May be required when `cardAcceptanceMethods.inPersonPercentage` is less than 80.
         field :fulfillment, Crystalline::Nilable.new(Models::Components::Fulfillment), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('fulfillment') } }
-
+        # The business's refund policy. May be required when `cardAcceptanceMethods.inPersonPercentage` is less than 80.
         field :refund_policy, Crystalline::Nilable.new(Models::Components::RefundPolicy), { 'format_json': { 'letter_case': ::Moov::Utils.field_name('refundPolicy'), 'decoder': ::Moov::Utils.open_enum_from_string(Models::Components::RefundPolicy, true) } }
 
         sig { params(card_acceptance_methods: T.nilable(Models::Components::CardAcceptanceMethods), currently_accepts_cards: T.nilable(T::Boolean), estimated_activity: T.nilable(Models::Components::EstimatedActivity), fulfillment: T.nilable(Models::Components::Fulfillment), refund_policy: T.nilable(Models::Components::RefundPolicy)).void }
